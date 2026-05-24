@@ -1,0 +1,87 @@
+<section class="upsil-testimonials-section">
+  <div class="upsil-testimonials-inner">
+
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="upsil-testimonials-eyebrow u-eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+
+    <div class="upsil-testimonials-wrapper">
+      <button class="upsil-testimonials-nav upsil-testimonials-nav--prev"
+              data-testimonials-nav="prev"
+              aria-label="Recensione precedente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
+
+      <div class="upsil-testimonials-track">
+        {%- for block in section.blocks -%}
+          <div class="upsil-testimonials-slide" {{ block.shopify_attributes }}>
+            {%- if block.settings.quote_text != blank -%}
+              <blockquote class="upsil-testimonials-quote u-body-text">
+                &ldquo;{{ block.settings.quote_text }}&rdquo;
+              </blockquote>
+            {%- endif -%}
+            <div class="upsil-testimonials-meta">
+              {%- if block.settings.author_name != blank -%}
+                <p class="upsil-testimonials-author u-label">{{ block.settings.author_name }}</p>
+              {%- endif -%}
+              {%- if block.settings.author_detail != blank -%}
+                <p class="upsil-testimonials-detail u-label">{{ block.settings.author_detail }}</p>
+              {%- endif -%}
+              {%- if block.settings.verified -%}
+                <span class="upsil-testimonials-verified u-label u-badge--accent">Acquisto verificato</span>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <button class="upsil-testimonials-nav upsil-testimonials-nav--next"
+              data-testimonials-nav="next"
+              aria-label="Recensione successiva">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Upsil Testimonials",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Label eyebrow", "default": "COSA DICONO DI NOI" }
+  ],
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Recensione",
+      "settings": [
+        { "type": "textarea", "id": "quote_text",    "label": "Citazione",          "default": "Non pensavo che un capo potesse davvero fare la differenza. Mi sbagliavo." },
+        { "type": "text",     "id": "author_name",   "label": "Nome autore",        "default": "Giulia M." },
+        { "type": "text",     "id": "author_detail", "label": "Città o prodotto",   "default": "Milano · Leggings Push-Up" },
+        { "type": "checkbox", "id": "verified",      "label": "Acquisto verificato","default": true }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Upsil Testimonials",
+      "blocks": [
+        { "type": "testimonial", "settings": { "quote_text": "Non pensavo che un capo potesse davvero fare la differenza. Mi sbagliavo.", "author_name": "Giulia M.", "author_detail": "Milano · Leggings Push-Up", "verified": true } },
+        { "type": "testimonial", "settings": { "quote_text": "Comodissimi, reggono perfettamente durante l'allenamento. Li uso ogni giorno.", "author_name": "Sara T.", "author_detail": "Roma · Set Seamless", "verified": true } },
+        { "type": "testimonial", "settings": { "quote_text": "Finalmente un capo che valorizza le curve senza stringere. La qualità si sente.", "author_name": "Alessia R.", "author_detail": "Torino · Leggings Push-Up", "verified": true } }
+      ]
+    }
+  ]
+}
+{% endschema %}

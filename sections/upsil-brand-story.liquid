@@ -1,0 +1,74 @@
+<section class="upsil-story-section">
+  <div class="upsil-story-grid">
+
+    <div class="upsil-story-image-col">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 1200
+          | image_tag:
+            loading: 'lazy',
+            class: 'upsil-story-image',
+            sizes: '(max-width: 749px) 100vw, 42vw'
+        }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'upsil-story-placeholder' }}
+      {%- endif -%}
+    </div>
+
+    <div class="upsil-story-text-col">
+      {%- if section.settings.eyebrow_label != blank -%}
+        <p class="upsil-story-eyebrow u-eyebrow">{{ section.settings.eyebrow_label }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.title != blank -%}
+        <h2 class="upsil-story-title u-section-title">{{ section.settings.title }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.body_text != blank -%}
+        <div class="upsil-story-body u-body-text">{{ section.settings.body_text }}</div>
+      {%- endif -%}
+
+      {%- if section.settings.mission_text != blank -%}
+        <p class="upsil-story-mission u-body-text">{{ section.settings.mission_text }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.cta_text != blank -%}
+        <a href="{{ section.settings.cta_link | default: '/collections/nuovi-arrivi' }}" class="upsil-story-cta">
+          {{ section.settings.cta_text }}
+        </a>
+      {%- endif -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Upsil Brand Story",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "image_picker", "id": "image",         "label": "Immagine lifestyle" },
+    { "type": "text",         "id": "eyebrow_label", "label": "Etichetta eyebrow",          "default": "MANIFESTO" },
+    { "type": "text",         "id": "title",         "label": "Titolo",                      "default": "Lo stile che avvolge." },
+    { "type": "richtext",     "id": "body_text",     "label": "Testo principale",             "default": "<p>Upsil nasce da un'idea semplice: sentirsi bene nella propria pelle. Ogni capo è pensato per esaltare le curve, sostenere il corpo e accompagnare ogni movimento con la leggerezza di una seconda pelle.</p>" },
+    { "type": "textarea",     "id": "mission_text",  "label": "Testo missione (dopo separatore)", "default": "La nostra missione è offrirti comfort e stile senza compromessi. Un capo Upsil è un investimento in te stessa." },
+    { "type": "text",         "id": "cta_text",      "label": "Testo CTA",                   "default": "SCOPRI LA COLLEZIONE" },
+    { "type": "url",          "id": "cta_link",      "label": "Link CTA" }
+  ],
+  "presets": [
+    {
+      "name": "Upsil Brand Story",
+      "settings": {
+        "eyebrow_label": "MANIFESTO",
+        "title": "Lo stile che avvolge.",
+        "body_text": "<p>Upsil nasce da un'idea semplice: sentirsi bene nella propria pelle. Ogni capo è pensato per esaltare le curve, sostenere il corpo e accompagnare ogni movimento con la leggerezza di una seconda pelle.</p>",
+        "mission_text": "La nostra missione è offrirti comfort e stile senza compromessi. Un capo Upsil è un investimento in te stessa.",
+        "cta_text": "SCOPRI LA COLLEZIONE"
+      }
+    }
+  ]
+}
+{% endschema %}

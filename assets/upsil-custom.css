@@ -1,0 +1,3354 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;800&display=swap');
+
+/* ==========================================================================
+   Upsil — Brand Styles
+   Override Dawn 15.4.1 | Benchmark: Alo Yoga | Rev. 20/05/2026
+   Design System v2.0 — Impeccable Compliant
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   A. UTILITY CLASSES — Design System Atoms
+   -------------------------------------------------------------------------- */
+
+/* — Tipografia ------------------------------------------------------------ */
+.u-hero-title {
+  font-family: var(--upsil-font);
+  font-size: clamp(3.5rem, 8.8vw + 0.55rem, 10rem);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+.u-section-title {
+  font-family: var(--upsil-font);
+  font-size: clamp(2rem, 2.8vw, 2.75rem);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.u-card-title {
+  font-family: var(--upsil-font);
+  font-size: clamp(1.1rem, 1.65vw + 0.33rem, 1.375rem);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+.u-body-text {
+  font-family: var(--upsil-font);
+  font-size: clamp(1.25rem, 1.4vw + 0.5rem, 1.45rem);
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+.u-label {
+  font-family: var(--upsil-font);
+  font-size: clamp(1rem, 1.1vw + 0.25rem, 1.1rem);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.u-eyebrow {
+  font-family: var(--upsil-font);
+  font-size: clamp(1rem, 1.1vw + 0.25rem, 1.1rem);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--upsil-text-light);
+}
+
+/* — Bottoni --------------------------------------------------------------- */
+.u-btn-primary {
+  display: inline-block;
+  background: var(--upsil-text);
+  color: var(--upsil-bg);
+  border: 1px solid var(--upsil-text);
+  border-radius: 0;
+  font-family: var(--upsil-font);
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 16px 48px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.4s ease;
+}
+.u-btn-primary:hover {
+  background: var(--upsil-graphite);
+  border-color: var(--upsil-graphite);
+  transform: translateY(-2px);
+}
+.u-btn-outline {
+  display: inline-block;
+  background: transparent;
+  color: var(--upsil-text);
+  border: 1px solid var(--upsil-text);
+  border-radius: 0;
+  font-family: var(--upsil-font);
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 16px 48px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.u-btn-outline:hover {
+  background: var(--upsil-text);
+  color: var(--upsil-bg);
+}
+.u-btn-ghost {
+  display: inline-block;
+  background: transparent;
+  color: var(--upsil-text);
+  border: none;
+  border-bottom: 1px solid var(--upsil-text);
+  border-radius: 0;
+  font-family: var(--upsil-font);
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding-bottom: 3px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+.u-btn-ghost:hover { opacity: 0.55; }
+
+/* — Badge ----------------------------------------------------------------- */
+.u-badge {
+  display: inline-block;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  font-family: var(--upsil-font);
+  font-size: clamp(0.5rem, 0.6vw + 0.1rem, 0.625rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  line-height: 1;
+  pointer-events: none;
+}
+.u-badge--champagne { color: var(--upsil-champagne); border-color: var(--upsil-champagne); }
+.u-badge--accent    { color: var(--upsil-accent); border-color: var(--upsil-accent); }
+.u-badge--dark      { background: var(--upsil-black); color: var(--upsil-bg); border-color: var(--upsil-black); }
+
+/* — Sfondi brand ---------------------------------------------------------- */
+.bg-warm { background: var(--upsil-warm-white); }
+.bg-ecru { background: var(--upsil-ecru); }
+.bg-black { background: var(--upsil-black); }
+.bg-graphite { background: var(--upsil-graphite); }
+
+/* — Spacing scale --------------------------------------------------------- */
+:root {
+  --space-xs: 16px;
+  --space-sm: 24px;
+  --space-md: 32px;
+  --space-lg: 48px;
+  --space-xl: 80px;
+  --space-2xl: 120px;
+}
+.u-pad-sm  { padding: var(--space-sm); }
+.u-pad-md  { padding: var(--space-md); }
+.u-pad-lg  { padding: var(--space-lg); }
+.u-pad-xl  { padding: var(--space-xl); }
+
+/* — Layout ---------------------------------------------------------------- */
+.u-section-pad    { padding: 80px 40px 60px 80px; }
+.u-section-pad-sm { padding: 52px 24px 40px 40px; }
+.u-grid-7-5 { display: grid; grid-template-columns: 7fr 5fr; }
+.u-grid-5-7 { display: grid; grid-template-columns: 5fr 7fr; }
+.u-grid-4-8 { display: grid; grid-template-columns: 4fr 8fr; }
+
+@media (max-width: 749px) {
+  .u-section-pad    { padding: 60px 24px 40px 24px; }
+  .u-section-pad-sm { padding: 40px 20px; }
+  .u-grid-7-5,
+  .u-grid-5-7,
+  .u-grid-4-8 { grid-template-columns: 1fr; }
+}
+
+/* --------------------------------------------------------------------------
+   1. DAWN VARIABLE OVERRIDES
+   -------------------------------------------------------------------------- */
+:root {
+  --upsil-font:                         'Montserrat', sans-serif;
+  --color-base-text:                    var(--upsil-text);
+  --color-base-background-1:            var(--upsil-bg);
+  --color-base-background-2:            var(--upsil-bg-warm);
+  --color-base-solid-button-labels:     var(--upsil-bg);
+  --color-base-outline-button-labels:   var(--upsil-btn);
+  --color-accent-1:                     var(--upsil-champagne);
+  --color-accent-2:                     var(--upsil-btn);
+  --font-heading-family:                var(--upsil-font);
+  --font-body-family:                   var(--upsil-font);
+}
+
+/* --------------------------------------------------------------------------
+   2. TIPOGRAFIA GLOBALE
+   -------------------------------------------------------------------------- */
+body, h1, h2, h3, h4, h5, h6, p, a, span, button {
+  font-family: 'Montserrat', sans-serif !important;
+}
+
+h1, h2, h3 {
+  font-weight: 300 !important;
+  letter-spacing: 0.02em !important;
+}
+
+p,
+.text-body,
+.rte p,
+.product__description p,
+.product-description p {
+  font-size: clamp(1.25rem, 1.4vw + 0.5rem, 1.45rem);
+  font-weight: 300;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+}
+
+.form__label,
+.card__badge,
+.price-item,
+label[for],
+.caption,
+.caption-with-letter-spacing {
+  letter-spacing: 0.15em;
+}
+
+/* --------------------------------------------------------------------------
+   3. HERO (Dawn banner native override)
+   -------------------------------------------------------------------------- */
+.banner__heading {
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.banner__buttons .button {
+  border-radius: 0 !important;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+.banner__buttons .button:hover { transform: scale(1.02); }
+
+/* — CTA / Button global override — specificità 0-1-1 batte Dawn 0-0-1 */
+.shopify-section .button,
+.shopify-section button.button {
+  border-radius: 0;
+  font-family: var(--upsil-font);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 16px 40px;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.4s ease;
+}
+
+/* --------------------------------------------------------------------------
+   4. HERO CUSTOM (upsil-hero.liquid)
+   -------------------------------------------------------------------------- */
+.upsil-hero {
+  position: relative;
+  width: 100%;
+  height: 90vh;
+  min-height: 600px;
+  background-size: cover;
+  background-position: center 20%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+}
+.upsil-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(10,10,10, 0.18);
+  z-index: 1;
+}
+.upsil-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,10,10,0.72) 0%, rgba(10,10,10,0.12) 50%, rgba(10,10,10,0) 100%);
+  z-index: 2;
+}
+.upsil-hero-content {
+  position: relative;
+  z-index: 3;
+  padding: 0 4rem 6rem 8rem;
+  max-width: 860px;
+  color: var(--upsil-warm-white);
+  text-align: left;
+}
+.upsil-hero-badge {
+  display: inline-block;
+  border: none;
+  border-left: 2px solid var(--upsil-champagne);
+  background: transparent;
+  color: var(--upsil-warm-white);
+  padding: 4px 0 4px 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  border-radius: 0;
+  margin-bottom: 28px;
+}
+.upsil-hero-title {
+  font-weight: 300;
+  text-transform: uppercase;
+  margin: 0 0 20px;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 8px rgba(10,10,10,0.25);
+}
+.upsil-hero-sub {
+  font-weight: 300;
+  margin: 0 0 36px;
+  opacity: 0.85;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+}
+.upsil-btn-hero {
+  display: inline-block;
+  background: var(--upsil-warm-white);
+  color: var(--upsil-text);
+  padding: 16px 48px;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 0;
+  letter-spacing: 0.15em;
+  transition: transform 0.4s ease, background-color 0.3s ease;
+}
+.upsil-btn-hero:hover { transform: translateY(-2px); }
+
+@media (max-width: 768px) {
+  .upsil-hero { height: 65vh; min-height: 500px; background-position: center center; }
+  .upsil-hero-content { padding: 0 24px 40px 28px; }
+  .upsil-hero-title { font-size: clamp(2.25rem, 8vw, 3.5rem); }
+}
+
+/* --------------------------------------------------------------------------
+   5. CARD BADGE (bestseller / promo)
+   -------------------------------------------------------------------------- */
+.card__media { position: relative; }
+.upsil-card-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  padding: 4px 10px;
+  font-size: clamp(0.5rem, 0.6vw + 0.1rem, 0.625rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border-radius: 0;
+  pointer-events: none;
+  line-height: 1;
+}
+.upsil-card-badge--bestseller { background: var(--upsil-accent); color: var(--upsil-black); }
+.upsil-card-badge--promo      { background: var(--upsil-text);   color: var(--upsil-bg); }
+
+/* --------------------------------------------------------------------------
+   6. PREZZO PSICOLOGICO
+   -------------------------------------------------------------------------- */
+.upsil-price-badge {
+  display: inline-block;
+  color: var(--upsil-text-light);
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  font-weight: 400;
+  margin-left: 6px;
+  vertical-align: middle;
+  line-height: 1.4;
+}
+.price-item--regular { color: var(--upsil-text-light); font-size: 0.82em; }
+
+/* --------------------------------------------------------------------------
+   7. QUICKSHOP TRAY
+   -------------------------------------------------------------------------- */
+.card-wrapper { position: relative; overflow: hidden; }
+.upsil-qs-tray {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(245,240,235,0.97);
+  padding: 12px 14px;
+  transform: translateY(100%);
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10;
+  border-top: 1px solid var(--upsil-ecru);
+}
+.card-wrapper:hover .upsil-qs-tray,
+.card-wrapper.qs-active .upsil-qs-tray { transform: translateY(0); }
+
+.upsil-qs-label {
+  font-size: clamp(0.5rem, 0.6vw + 0.1rem, 0.625rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--upsil-text-light);
+  margin: 0 0 8px;
+}
+.upsil-qs-sizes { display: flex; flex-wrap: wrap; gap: 6px; }
+.upsil-qs-btn {
+  flex: 1;
+  min-width: 40px;
+  padding: 8px 4px;
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  font-weight: 600;
+  border: 1px solid var(--upsil-ecru);
+  background: var(--upsil-bg);
+  cursor: pointer;
+  border-radius: 0;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  text-align: center;
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+}
+.upsil-qs-btn:hover:not(:disabled) {
+  background: var(--upsil-text);
+  color: var(--upsil-bg);
+  border-color: var(--upsil-text);
+}
+.upsil-qs-btn--oos,
+.upsil-qs-btn:disabled { opacity: 0.3; cursor: not-allowed; text-decoration: line-through; }
+.upsil-qs-btn.qs-added { background: #2e7d32; color: var(--upsil-warm-white); border-color: #2e7d32; }
+
+@media (max-width: 768px) {
+  .card-wrapper:hover .upsil-qs-tray { transform: translateY(100%); }
+  .card-wrapper.qs-active .upsil-qs-tray { transform: translateY(0); }
+}
+
+/* --------------------------------------------------------------------------
+   8. BENEFITS SECTION (upsil-benefits.liquid)
+   -------------------------------------------------------------------------- */
+.upsil-benefits-section {
+  background: var(--upsil-ecru);
+  padding: 80px 40px 60px 80px;
+}
+.upsil-benefits-eyebrow {
+  font-size: clamp(0.5625rem, 0.7vw + 0.15rem, 0.6875rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--upsil-text-light);
+  margin: 0 0 20px;
+}
+.upsil-benefits-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 1400px;
+  margin: 50px 0 0;
+}
+.upsil-benefit-item {
+  flex: 1 1 300px;
+  max-width: 400px;
+  padding: 40px 30px;
+  background: var(--upsil-bg);
+  border: 1px solid var(--upsil-ecru);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: transform 0.4s ease, border-color 0.3s ease;
+  box-sizing: border-box;
+}
+.upsil-benefit-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--upsil-champagne);
+}
+.upsil-benefit-icon {
+  width: 32px;
+  height: 32px;
+  margin: 0 0 20px;
+  color: var(--upsil-champagne);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.upsil-benefit-icon svg {
+  width: 32px;
+  height: 32px;
+  display: block;
+  stroke: var(--upsil-champagne);
+}
+.upsil-benefit-title {
+  font-size: clamp(0.875rem, 1vw + 0.4rem, 1.0625rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 15px;
+  color: var(--upsil-text);
+}
+.upsil-benefit-desc {
+  font-size: clamp(0.8125rem, 0.9vw + 0.3rem, 0.9375rem);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--upsil-text-light);
+  margin: 0;
+}
+
+@media (max-width: 749px) {
+  .upsil-benefits-section { padding: 60px 20px; }
+  .upsil-benefit-item { flex: 1 1 100%; max-width: 100%; }
+}
+
+/* --------------------------------------------------------------------------
+   9. CART ENGINE — BARRA PROGRESSO
+   -------------------------------------------------------------------------- */
+#upsil-cart-engine {
+  padding: 14px 20px 0;
+  border-bottom: 1px solid var(--upsil-ecru);
+}
+.upsil-progress-wrap { padding-bottom: 14px; }
+.upsil-progress-track {
+  width: 100%;
+  height: 1px;
+  background: var(--upsil-ecru);
+  margin-bottom: 10px;
+}
+.upsil-progress-fill {
+  height: 1px;
+  background: var(--upsil-text);
+  width: 0%;
+  transition: width 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.upsil-progress-text {
+  font-size: clamp(0.5625rem, 0.7vw + 0.15rem, 0.6875rem);
+  font-weight: 400;
+  color: var(--upsil-text-light);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   10. CART ENGINE — BANNER PROMO 3×2
+   -------------------------------------------------------------------------- */
+.upsil-promo-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0 14px;
+  border-top: 1px solid var(--upsil-ecru);
+  margin-top: 2px;
+}
+.upsil-promo-banner[hidden] { display: none; }
+.upsil-promo-banner__icon { font-size: clamp(0.5625rem, 0.7vw + 0.15rem, 0.6875rem); color: var(--upsil-accent); flex-shrink: 0; }
+.upsil-promo-banner__text {
+  font-size: clamp(0.5625rem, 0.7vw + 0.15rem, 0.6875rem);
+  font-weight: 400;
+  color: var(--upsil-text-light);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+.upsil-promo-banner__text strong { font-weight: 700; color: var(--upsil-text); }
+
+/* --------------------------------------------------------------------------
+   11. CART ENGINE — CROSS-SELL
+   -------------------------------------------------------------------------- */
+.upsil-cross-sell-section {
+  padding: 18px 20px 4px;
+  border-top: 1px solid var(--upsil-ecru);
+}
+.upsil-cross-sell-section[hidden] { display: none; }
+.upsil-cross-sell-label {
+  font-size: clamp(0.5rem, 0.6vw + 0.1rem, 0.625rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--upsil-text-light);
+  margin: 0 0 12px;
+}
+.upsil-cross-sell-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.upsil-cs-card {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+.upsil-cs-img-wrap {
+  display: block;
+  width: 56px;
+  height: 70px;
+  overflow: hidden;
+  background: var(--upsil-bg-neutral);
+}
+.upsil-cs-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.upsil-cs-info { min-width: 0; }
+.upsil-cs-title {
+  display: block;
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  font-weight: 400;
+  color: var(--upsil-text);
+  margin: 0 0 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+.upsil-cs-price {
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  font-weight: 300;
+  color: var(--upsil-text-light);
+  margin: 0;
+  letter-spacing: 0.03em;
+}
+.upsil-cs-btn {
+  font-size: clamp(0.5rem, 0.6vw + 0.1rem, 0.625rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 7px 10px;
+  border: 1px solid var(--upsil-text);
+  background: transparent;
+  color: var(--upsil-text);
+  cursor: pointer;
+  border-radius: 0;
+  transition: background 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+}
+.upsil-cs-btn:hover  { background: var(--upsil-text); color: var(--upsil-bg); }
+.upsil-cs-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* --------------------------------------------------------------------------
+   12. PROMO TABLE (upsil-promo-table.liquid)
+   -------------------------------------------------------------------------- */
+.upsil-pt-section {
+  padding: 80px 40px 80px 80px;
+  background: var(--upsil-bg);
+  border-bottom: 1px solid var(--upsil-ecru);
+  width: 100%;
+  box-sizing: border-box;
+}
+.upsil-pt-section-title {
+  font-size: clamp(1.8rem, 4vw + 0.5rem, 3.2rem);
+  font-weight: 300;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--upsil-text);
+}
+.upsil-pt-section-title::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: var(--upsil-champagne);
+  margin: 20px 0 0;
+}
+.upsil-pt-section-desc {
+  margin-top: 15px;
+  color: var(--upsil-text-light);
+  font-size: clamp(0.875rem, 1vw + 0.3rem, 1rem);
+}
+.upsil-pt-inner {
+  display: flex;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 40px 0 0;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+}
+.upsil-pt-card {
+  flex: 1 1 280px;
+  max-width: 400px;
+  background: var(--upsil-bg);
+  border: 1px solid var(--upsil-ecru);
+  border-radius: 0;
+  padding: 40px 28px;
+  position: relative;
+  transition: transform 0.4s ease, border-color 0.3s ease;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+.upsil-pt-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--upsil-champagne);
+}
+.upsil-pt-card--featured {
+  border: 2px solid var(--upsil-champagne);
+  background: var(--upsil-ecru);
+  transform: scale(1.05);
+  z-index: 2;
+}
+.upsil-pt-card--featured:hover {
+  transform: scale(1.05) translateY(-4px);
+}
+.upsil-pt-featured-badge {
+  position: absolute;
+  top: -12px;
+  left: 28px;
+  background: var(--upsil-champagne);
+  color: var(--upsil-black);
+  padding: 5px 15px;
+  border-radius: 0;
+  font-size: clamp(0.5625rem, 0.7vw + 0.15rem, 0.6875rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+.upsil-pt-overline {
+  font-size: clamp(1rem, 2vw + 0.3rem, 1.375rem);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 15px;
+  color: var(--upsil-text);
+}
+.upsil-pt-activated-badge {
+  display: inline-block;
+  background: var(--upsil-black);
+  color: var(--upsil-bg);
+  padding: 4px 10px;
+  border-radius: 2px;
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.upsil-pt-title {
+  font-size: clamp(2rem, 4vw + 0.5rem, 3.5rem);
+  font-weight: 300;
+  color: var(--upsil-text);
+  margin: 0 0 5px;
+  line-height: 1.05;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.upsil-pt-subtitle {
+  font-size: clamp(0.75rem, 0.9vw + 0.25rem, 0.875rem);
+  color: var(--upsil-text-light);
+  line-height: 1.5;
+  border-top: 1px solid var(--upsil-ecru);
+  padding-top: 15px;
+  margin-top: 15px;
+}
+.upsil-pt-cta-wrap {
+  margin-top: 40px;
+}
+.upsil-pt-cta {
+  display: inline-block;
+  background: var(--upsil-black);
+  color: var(--upsil-bg);
+  padding: 18px 40px;
+  font-size: clamp(0.8125rem, 0.9vw + 0.3rem, 0.9375rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  border-radius: 0;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.4s ease;
+}
+.upsil-pt-cta:hover {
+  background: var(--upsil-champagne);
+  color: var(--upsil-black);
+  transform: translateY(-3px);
+}
+.upsil-pt-mix-match {
+  margin-top: 15px;
+  font-size: clamp(0.75rem, 0.9vw + 0.25rem, 0.875rem);
+  color: var(--upsil-text-light);
+  font-style: italic;
+}
+
+@media (max-width: 749px) {
+  .upsil-pt-section { padding: 60px 20px; }
+  .upsil-pt-inner { flex-direction: column; align-items: stretch; }
+  .upsil-pt-card { width: 100%; max-width: 100%; margin-bottom: 20px; }
+  .upsil-pt-card--featured { transform: scale(1); border-width: 2px; margin-bottom: 20px; }
+  .upsil-pt-card--featured:hover { transform: translateY(-4px); }
+  .upsil-pt-card { padding: 32px 20px; }
+}
+
+/* --------------------------------------------------------------------------
+   13. SERVICES STRIP (upsil-services-strip.liquid)
+   -------------------------------------------------------------------------- */
+.upsil-services-section {
+  background: var(--upsil-bg-neutral);
+  padding: 40px 40px 40px 80px;
+}
+.upsil-services-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.upsil-service-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  gap: 10px;
+}
+.upsil-service-icon {
+  color: var(--upsil-text);
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.upsil-service-icon svg {
+  width: 20px !important;
+  height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  display: block;
+  flex-shrink: 0;
+}
+.upsil-service-title {
+  font-size: clamp(0.5625rem, 0.7vw + 0.15rem, 0.6875rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--upsil-text);
+  margin: 0;
+  line-height: 1.4;
+}
+.upsil-service-desc {
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  font-weight: 300;
+  color: var(--upsil-text-light);
+  margin: 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .upsil-services-section { padding: 40px 20px; }
+  .upsil-services-inner {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    justify-items: flex-start;
+  }
+  .upsil-service-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. BRAND STORY (upsil-brand-story.liquid)
+   -------------------------------------------------------------------------- */
+.upsil-story-section { background: var(--upsil-bg); }
+.upsil-story-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  min-height: 620px;
+}
+.upsil-story-image-col { overflow: hidden; }
+.upsil-story-image,
+.upsil-story-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.upsil-story-text-col {
+  padding: 80px 80px 80px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--upsil-bg);
+}
+.upsil-story-eyebrow {
+  font-size: clamp(0.5rem, 0.6vw + 0.1rem, 0.625rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--upsil-text-light);
+  margin: 0 0 24px;
+}
+.upsil-story-title {
+  font-size: clamp(1.5rem, 3vw + 0.4rem, 3rem);
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  color: var(--upsil-text);
+  margin: 0 0 32px;
+  line-height: 1.1;
+}
+.upsil-story-body {
+  font-size: clamp(1.125rem, 1.4vw + 0.25rem, 1.375rem);
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--upsil-text);
+  margin: 0 0 32px;
+  max-width: 480px;
+}
+.upsil-story-body p { margin: 0; }
+.upsil-story-text-col .upsil-story-mission {
+  font-size: clamp(0.9375rem, 1vw + 0.25rem, 1.0625rem);
+  font-weight: 300;
+  color: var(--upsil-text-light);
+  line-height: 1.75;
+  margin: 0 0 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--upsil-ecru);
+  border-left: none;
+  padding-left: 0;
+  max-width: 480px;
+}
+.upsil-story-cta {
+  display: inline-block;
+  font-size: clamp(0.5625rem, 0.7vw + 0.15rem, 0.6875rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--upsil-text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--upsil-text);
+  padding-bottom: 3px;
+  transition: opacity 0.2s ease;
+  align-self: flex-start;
+}
+.upsil-story-cta:hover { opacity: 0.55; }
+
+@media (max-width: 768px) {
+  .upsil-story-grid { grid-template-columns: 1fr; min-height: auto; }
+  .upsil-story-image-col { aspect-ratio: 4/3; }
+  .upsil-story-text-col { padding: 52px 24px; }
+}
+
+/* --------------------------------------------------------------------------
+   15. EDITORIAL GRID 2×2 (upsil-editorial-grid.liquid)
+   -------------------------------------------------------------------------- */
+.upsil-editorial-section {
+  width: 100%;
+  background: var(--upsil-black);
+  margin: 0;
+  padding: 0;
+}
+.upsil-editorial-grid {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  margin: 0;
+}
+.upsil-editorial-item {
+  flex: 0 0 50%;
+  max-width: 50%;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  box-sizing: border-box;
+  background: var(--upsil-graphite);
+}
+.upsil-editorial-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s ease;
+}
+.upsil-editorial-placeholder-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--upsil-graphite);
+}
+.upsil-editorial-item:hover .upsil-editorial-image { transform: scale(1.1); }
+.upsil-editorial-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10,10,10, 0.3);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  pointer-events: none;
+  padding: 0 0 40px 40px;
+  transition: background 0.3s ease;
+}
+.upsil-editorial-item:hover .upsil-editorial-overlay {
+  background: rgba(10,10,10, 0.1);
+}
+.upsil-editorial-text {
+  color: var(--upsil-warm-white);
+  font-size: clamp(1.125rem, 4vw, 3rem);
+  font-weight: 300;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(10,10,10,0.4);
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  margin: 0;
+}
+
+@media (max-width: 749px) {
+  .upsil-editorial-item { flex: 0 0 100%; max-width: 100%; aspect-ratio: 4/3; }
+  .upsil-editorial-overlay { padding: 0 0 28px 24px; }
+  .upsil-editorial-text { font-size: clamp(1.5rem, 10vw, 2.5rem); }
+}
+
+/* --------------------------------------------------------------------------
+   16. TESTIMONIALS (upsil-testimonials.liquid)
+   -------------------------------------------------------------------------- */
+.upsil-testimonials-section {
+  background: var(--upsil-bg-warm);
+  padding: 100px 80px 100px 80px;
+}
+.upsil-testimonials-inner {
+  max-width: 880px;
+  margin: 0;
+}
+.upsil-testimonials-eyebrow {
+  font-size: clamp(0.5rem, 0.6vw + 0.1rem, 0.625rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: var(--upsil-text-light);
+  margin: 0 0 52px;
+}
+.upsil-testimonials-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.upsil-testimonials-track {
+  flex: 1;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.upsil-testimonials-track::-webkit-scrollbar { display: none; }
+.upsil-testimonials-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  padding: 0 8px;
+}
+.upsil-testimonials-quote {
+  font-style: italic;
+  color: var(--upsil-text);
+  margin: 0 0 36px;
+  letter-spacing: 0.02em;
+}
+.upsil-testimonials-meta { display: flex; flex-direction: column; gap: 4px; }
+.upsil-testimonials-author {
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--upsil-text);
+  margin: 0;
+}
+.upsil-testimonials-detail {
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  font-weight: 300;
+  color: var(--upsil-text-light);
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+.upsil-testimonials-verified {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: clamp(0.5rem, 0.6vw + 0.1rem, 0.625rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--upsil-accent);
+}
+.upsil-testimonials-nav {
+  flex-shrink: 0;
+  background: transparent;
+  border: 1px solid var(--upsil-ecru);
+  border-radius: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--upsil-text);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.upsil-testimonials-nav:hover { background: var(--upsil-text); color: var(--upsil-bg); }
+.upsil-testimonials-nav svg { width: 16px; height: 16px; }
+
+@media (max-width: 768px) {
+  .upsil-testimonials-section { padding: 70px 20px; }
+  .upsil-testimonials-nav { display: none; }
+  .upsil-testimonials-slide { padding: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   17. NEWSLETTER (upsil-newsletter.liquid)
+   -------------------------------------------------------------------------- */
+.upsil-newsletter-section {
+  background: var(--upsil-black);
+  background-image: none;
+  color: var(--upsil-warm-white);
+  padding: 0;
+}
+.gradient .upsil-newsletter-section,
+.color-scheme-1 .upsil-newsletter-section,
+.color-scheme-2 .upsil-newsletter-section,
+[class*="color-scheme"] .upsil-newsletter-section {
+  background: var(--upsil-black);
+  background-image: none;
+}
+.shopify-section:has(> .upsil-newsletter-section) {
+  background: var(--upsil-black);
+  background-image: none;
+}
+.upsil-newsletter-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: center;
+  padding: 100px max(8%, 64px);
+}
+.upsil-newsletter-aside {
+  display: block;
+}
+.upsil-newsletter-inner {
+  text-align: left;
+  padding-right: 4rem;
+}
+.upsil-newsletter-eyebrow {
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--upsil-champagne);
+  margin: 0 0 20px;
+}
+.upsil-newsletter-title {
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  color: var(--upsil-bg);
+  margin: 0 0 16px;
+  line-height: 1.2;
+}
+.upsil-newsletter-sub {
+  font-weight: 300;
+  color: color-mix(in srgb, var(--upsil-warm-white) 60%, transparent);
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+  margin: 0 0 48px;
+}
+.upsil-newsletter-form { width: 100%; }
+.upsil-newsletter-field {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid color-mix(in srgb, var(--upsil-warm-white) 25%, transparent);
+  gap: 0;
+}
+.upsil-newsletter-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: var(--upsil-warm-white);
+  font-family: var(--upsil-font);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  padding: 14px 0;
+  outline: none;
+}
+.upsil-newsletter-input::placeholder {
+  color: color-mix(in srgb, var(--upsil-warm-white) 35%, transparent);
+  font-family: var(--upsil-font);
+}
+.upsil-newsletter-input:focus { border-bottom-color: var(--upsil-accent); }
+.upsil-newsletter-btn {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: var(--upsil-champagne);
+  font-family: var(--upsil-font);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 14px 0 14px 24px;
+  cursor: pointer;
+  transition: color 0.18s ease;
+  white-space: nowrap;
+}
+.upsil-newsletter-btn:hover { color: var(--upsil-warm-white); }
+.upsil-newsletter-success {
+  font-weight: 300;
+  color: var(--upsil-champagne);
+  letter-spacing: 0.06em;
+  margin: 0;
+  padding: 40px 0;
+}
+.upsil-newsletter-error {
+  color: color-mix(in srgb, var(--upsil-warm-white) 50%, transparent);
+  margin: 12px 0 0;
+  letter-spacing: 0.04em;
+}
+.upsil-newsletter-privacy {
+  font-weight: 300;
+  color: color-mix(in srgb, var(--upsil-warm-white) 28%, transparent);
+  letter-spacing: 0.04em;
+  margin: 28px 0 0;
+  line-height: 1.6;
+}
+
+@media (max-width: 749px) {
+  .upsil-newsletter-grid {
+    grid-template-columns: 1fr;
+    padding: 70px 24px;
+  }
+  .upsil-newsletter-aside { display: none; }
+  .upsil-newsletter-inner { padding-right: 0; }
+  .upsil-newsletter-field { flex-direction: column; border-bottom: none; gap: 0; }
+  .upsil-newsletter-input {
+    border-bottom: 1px solid color-mix(in srgb, var(--upsil-warm-white) 25%, transparent);
+    padding: 14px 0;
+  }
+  .upsil-newsletter-btn {
+    padding: 18px 0 0;
+    letter-spacing: 0.22em;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   18. VARIANT PILLS (product-variant-picker override)
+   -------------------------------------------------------------------------- */
+.product-form__input .form__label {
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--upsil-text);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.product-form__input .form__label [data-selected-value] {
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--upsil-text-light);
+}
+
+.product-form__input--pill {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  margin: 0 0 20px;
+}
+
+.product-form__input--pill input[type="radio"] {
+  clip: rect(0 0 0 0);
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+}
+
+.product-form__input--pill label {
+  min-width: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--upsil-ecru);
+  border-radius: 0;
+  cursor: pointer;
+  font-family: var(--upsil-font);
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--upsil-text);
+  background: transparent;
+  transition: border-color 0.15s ease;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.product-form__input--pill input[type="radio"]:checked + label {
+  border-color: var(--upsil-accent);
+  color: var(--upsil-text);
+}
+
+.product-form__input--pill input[type="radio"]:not(.disabled):not(:checked) + label:hover {
+  border-color: var(--upsil-text);
+}
+
+.product-form__input--pill input[type="radio"].disabled + label {
+  opacity: 0.28;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   19. URGENCY NUDGE + STICKY ATC
+   -------------------------------------------------------------------------- */
+.upsil-urgency-nudge {
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: var(--upsil-text-light);
+  margin: 12px 0 0;
+  font-style: italic;
+}
+.upsil-urgency-nudge::before {
+  content: '\00B7\0020';
+  color: var(--upsil-accent);
+  font-style: normal;
+}
+.upsil-urgency-nudge--hidden { display: none; }
+
+.upsil-sticky-atc {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: var(--upsil-bg);
+  border-top: 1px solid var(--upsil-ecru);
+  box-shadow: 0 -4px 20px rgba(10,10,10, 0.06);
+  transform: translateY(100%);
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.upsil-sticky-atc[hidden] { display: block !important; }
+.upsil-sticky-atc:not([hidden]) { transform: translateY(0); }
+
+.upsil-sticky-atc__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  max-width: var(--page-width, 1440px);
+  margin: 0 auto;
+}
+.upsil-sticky-atc__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.upsil-sticky-atc__title {
+  font-size: clamp(0.6875rem, 0.9vw + 0.2rem, 0.8125rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--upsil-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+.upsil-sticky-atc__price {
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  font-weight: 300;
+  color: var(--upsil-text-light);
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+.upsil-sticky-atc__btn {
+  flex-shrink: 0;
+  background: var(--upsil-text);
+  color: var(--upsil-bg);
+  border: none;
+  border-radius: 0;
+  font-family: var(--upsil-font);
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 14px 24px;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+.upsil-sticky-atc__btn:hover { background: var(--upsil-graphite); }
+.upsil-sticky-atc__btn:disabled {
+  background: var(--upsil-ecru);
+  cursor: not-allowed;
+}
+
+@media (min-width: 750px) {
+  .upsil-sticky-atc { display: none !important; }
+}
+
+/* --------------------------------------------------------------------------
+   20. CART PAGE FALLBACK (drawer-only strategy)
+   -------------------------------------------------------------------------- */
+.upsil-cart-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--upsil-ecru);
+  margin-bottom: 0;
+}
+.upsil-cart-title {
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--upsil-text);
+  margin: 0;
+}
+.upsil-cart-back {
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--upsil-text-light);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.upsil-cart-back:hover { color: var(--upsil-text); }
+
+.upsil-cart-row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 20px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--upsil-ecru);
+  align-items: start;
+}
+.upsil-cart-row__img {
+  display: block;
+  overflow: hidden;
+  background: var(--upsil-bg-neutral);
+}
+.upsil-cart-row__img img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+}
+.upsil-cart-row__info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.upsil-cart-row__name {
+  font-size: clamp(0.75rem, 0.9vw + 0.25rem, 0.875rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--upsil-text);
+  text-decoration: none;
+  line-height: 1.4;
+}
+.upsil-cart-row__name:hover { color: var(--upsil-champagne); }
+.upsil-cart-row__variant {
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: var(--upsil-text-light);
+  margin: 0;
+}
+.upsil-cart-row__bottom {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+.upsil-cart-qty__input {
+  width: 44px;
+  height: 36px;
+  border: 1px solid var(--upsil-ecru);
+  border-radius: 0;
+  text-align: center;
+  font-family: var(--upsil-font);
+  font-size: clamp(0.75rem, 0.9vw + 0.25rem, 0.875rem);
+  font-weight: 300;
+  color: var(--upsil-text);
+  background: transparent;
+  -moz-appearance: textfield;
+}
+.upsil-cart-qty__input::-webkit-inner-spin-button,
+.upsil-cart-qty__input::-webkit-outer-spin-button { -webkit-appearance: none; }
+.upsil-cart-qty__input:focus { outline: none; border-color: var(--upsil-text); }
+.upsil-cart-row__price {
+  flex: 1;
+  font-size: clamp(0.75rem, 0.9vw + 0.25rem, 0.875rem);
+  font-weight: 300;
+  color: var(--upsil-text);
+  margin: 0;
+  text-align: right;
+}
+.upsil-cart-row__price--old {
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  color: var(--upsil-text-light);
+  margin-right: 4px;
+}
+.upsil-cart-row__remove {
+  color: var(--upsil-text-light);
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.upsil-cart-row__remove:hover { color: var(--upsil-text); }
+
+.upsil-cart-update-btn {
+  display: block;
+  margin: 24px 0 0 auto;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--upsil-text-light);
+  border-radius: 0;
+  font-family: var(--upsil-font);
+  font-size: clamp(0.5625rem, 0.7vw + 0.15rem, 0.6875rem);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--upsil-text-light);
+  padding: 4px 0;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.upsil-cart-update-btn:hover { color: var(--upsil-text); border-color: var(--upsil-text); }
+
+.upsil-cart-footer { padding: 0 0 80px; }
+.upsil-cart-footer.is-empty { display: none; }
+.upsil-cart-footer__inner {
+  max-width: 480px;
+  margin: 0 0 0 auto;
+  padding-top: 40px;
+}
+.upsil-cart-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid var(--upsil-ecru);
+}
+.upsil-cart-total-label {
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--upsil-text);
+}
+.upsil-cart-total-price {
+  font-size: clamp(0.9rem, 1vw + 0.4rem, 1.125rem);
+  font-weight: 600;
+  color: var(--upsil-text);
+  letter-spacing: 0.02em;
+}
+.upsil-cart-tax-note {
+  font-size: clamp(0.5625rem, 0.7vw + 0.15rem, 0.6875rem);
+  font-weight: 300;
+  color: var(--upsil-text-light);
+  letter-spacing: 0.04em;
+  margin: 0 0 28px;
+}
+.upsil-cart-discounts { margin-bottom: 12px; }
+.upsil-cart-discount {
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  font-weight: 300;
+  color: var(--upsil-accent);
+  letter-spacing: 0.04em;
+  margin: 0 0 6px;
+}
+
+.upsil-cart-checkout-btn {
+  display: block;
+  width: 100%;
+  background: var(--upsil-text);
+  color: var(--upsil-bg);
+  border: none;
+  border-radius: 0;
+  font-family: var(--upsil-font);
+  font-size: clamp(0.75rem, 0.9vw + 0.25rem, 0.875rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  padding: 20px 24px;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+.upsil-cart-checkout-btn:hover { background: var(--upsil-graphite); color: var(--upsil-bg); }
+
+.upsil-cart-promo-active {
+  font-weight: 300;
+  color: var(--upsil-accent);
+  letter-spacing: 0.06em;
+  margin: 14px 0 0;
+}
+.upsil-cart-promo-hint {
+  font-weight: 300;
+  color: var(--upsil-text-light);
+  letter-spacing: 0.06em;
+  margin: 14px 0 0;
+}
+
+@media (max-width: 749px) {
+  .upsil-cart-footer__inner { max-width: 100%; }
+  .upsil-cart-header { flex-direction: column; gap: 8px; }
+}
+
+/* --------------------------------------------------------------------------
+   21. PLP LOOKBOOK — GRID + QUICKSHOP SINGLE + FILTER DRAWER
+   -------------------------------------------------------------------------- */
+
+/* — Card reset: .card-wrapper come namespace, specificità 0-2-0 batte Dawn 0-1-0 — */
+.card-wrapper .card,
+.card-wrapper .card__inner,
+.card-wrapper .card__media {
+  box-shadow: none;
+  border: none;
+  border-radius: 0;
+}
+.card-wrapper { box-shadow: none; }
+
+.card-wrapper .card.gradient,
+.card-wrapper .card__inner.gradient,
+.card-wrapper .card.color-scheme-1,
+.card-wrapper .card.color-scheme-2,
+.card-wrapper .card--card {
+  background: transparent;
+  background-image: none;
+  --gradient-base-background-1: transparent;
+}
+
+.card-wrapper .card__inner.ratio { --ratio-percent: 125%; }
+
+.card__media .media,
+.card__media .media img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-wrapper:hover .card__media .media img:first-child {
+  transform: scale(1.03);
+}
+
+.media--hover-effect > img + img {
+  opacity: 0;
+}
+.card-wrapper:hover .media--hover-effect > img + img { opacity: 1; }
+.card-wrapper:hover .media--hover-effect > img:first-child { opacity: 0; }
+
+.card-wrapper .card__heading,
+.card-wrapper .card__heading.h5 {
+  font-size: clamp(0.875rem, 0.99vw + 0.275rem, 1rem);
+  font-weight: 300;
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  margin: 0 0 4px;
+}
+.card-wrapper .card__heading a,
+.card-wrapper .card__heading .full-unstyled-link {
+  color: var(--upsil-text);
+  text-decoration: none;
+}
+.card-wrapper .card__heading a:hover { color: var(--upsil-text-light); }
+
+.card-wrapper .card__content { padding: 10px 0 0; }
+.card-wrapper .card__information { padding: 0; }
+.card-wrapper .card-information { gap: 2px; }
+
+.card-wrapper .card-information .price,
+.card-wrapper .card-information .price-item,
+.card-wrapper .card-information .price-item--regular {
+  font-size: clamp(0.6875rem, 0.9vw + 0.2rem, 0.8125rem);
+  font-weight: 300;
+  color: var(--upsil-text-light);
+  letter-spacing: 0.04em;
+}
+.card-wrapper .card-information .price--on-sale .price-item--sale,
+.card-wrapper .card-information .price-item--sale {
+  color: var(--upsil-text);
+  font-weight: 400;
+}
+.card-wrapper .card-information .price--on-sale .price-item--regular {
+  text-decoration: line-through;
+  opacity: 0.45;
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+}
+.card-wrapper .card-information .price .price-separator { display: none; }
+
+.upsil-card-badge {
+  position: absolute;
+  top: 14px; left: 14px;
+  z-index: 5;
+  font-family: var(--upsil-font);
+  font-size: clamp(0.5rem, 0.6vw + 0.1rem, 0.625rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid rgba(245,240,235,0.75);
+  color: var(--upsil-warm-white);
+  padding: 4px 8px;
+  line-height: 1;
+  pointer-events: none;
+}
+.upsil-card-badge--promo {
+  left: auto; right: 14px;
+  border-color: var(--upsil-accent);
+  color: var(--upsil-accent);
+}
+
+.card-wrapper .card__badge .badge {
+  background: transparent;
+  background-image: none;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  font-family: var(--upsil-font);
+  font-size: clamp(0.5rem, 0.6vw + 0.1rem, 0.625rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  line-height: 1;
+  box-shadow: none;
+}
+.upsil-badge--soldout { color: var(--upsil-text-light); border-color: var(--upsil-text-light); }
+.upsil-badge--sale { color: var(--upsil-champagne); border-color: var(--upsil-champagne); background: transparent; }
+
+.quick-add { padding: 0 14px 14px; }
+.card-wrapper .quick-add__submit.button--secondary {
+  border: 1px solid var(--upsil-text);
+  background: var(--upsil-bg);
+  color: var(--upsil-text);
+  font-size: clamp(0.5625rem, 0.7vw + 0.15rem, 0.6875rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-radius: 0;
+  min-height: 40px;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.card-wrapper .quick-add__submit.button--secondary:hover:not(:disabled) {
+  background: var(--upsil-text);
+  color: var(--upsil-bg);
+}
+
+/* — Filter drawer interior (.mobile-facets__inner come namespace) — */
+.mobile-facets__inner {
+  background: var(--upsil-bg);
+  border-right: 1px solid var(--upsil-ecru);
+  border-radius: 0;
+  max-width: 360px;
+  padding: 0;
+}
+.mobile-facets__inner .mobile-facets__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  border-bottom: 1px solid var(--upsil-ecru);
+}
+.mobile-facets__inner .mobile-facets__header h2,
+.mobile-facets__inner .mobile-facets__header h3 {
+  font-size: clamp(0.75rem, 0.9vw + 0.25rem, 0.875rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.mobile-facets__close {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  color: var(--upsil-text-light);
+}
+.mobile-facets__close:hover { color: var(--upsil-text); }
+.mobile-facets__inner .mobile-facets__main { padding: 24px 28px; }
+
+.mobile-facets__inner .mobile-facets__details summary {
+  font-size: clamp(0.5625rem, 0.7vw + 0.15rem, 0.6875rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--upsil-text);
+  padding: 18px 0;
+  border-bottom: 1px solid var(--upsil-ecru);
+  cursor: pointer;
+  list-style: none;
+}
+.mobile-facets__inner .mobile-facets__details[open] summary { border-bottom-color: transparent; }
+
+.facets-layout-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 0 20px;
+  list-style: none;
+  margin: 0;
+}
+
+.facet-checkbox input[type="checkbox"] {
+  clip: rect(0 0 0 0);
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+}
+.facet-checkbox .icon-checkmark,
+.facet-checkbox svg { display: none; }
+
+.facet-checkbox {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border: 1px solid var(--upsil-ecru);
+  border-radius: 0;
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--upsil-text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  user-select: none;
+  background: var(--upsil-bg);
+}
+.facet-checkbox:hover { border-color: var(--upsil-text); }
+.facet-checkbox.active { border-color: var(--upsil-accent); color: var(--upsil-text); font-weight: 600; }
+.facet-checkbox.disabled { opacity: 0.35; cursor: not-allowed; }
+.facet-checkbox .facets__facet-label-info { font-size: clamp(0.5rem, 0.6vw + 0.1rem, 0.625rem); color: var(--upsil-text-light); margin-left: 4px; }
+
+.mobile-facets__footer {
+  display: flex;
+  gap: 12px;
+  padding: 20px 28px;
+  border-top: 1px solid var(--upsil-ecru);
+}
+.mobile-facets__footer .button,
+facet-filters-form .button {
+  flex: 1;
+  padding: 14px 20px;
+  font-size: clamp(0.5625rem, 0.7vw + 0.15rem, 0.6875rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-radius: 0;
+  cursor: pointer;
+  text-align: center;
+}
+.mobile-facets__footer .button--primary { background: var(--upsil-text); color: var(--upsil-bg); border: 1px solid var(--upsil-text); }
+.mobile-facets__footer .button--secondary,
+.mobile-facets__footer .button:not(.button--primary) { background: var(--upsil-bg); color: var(--upsil-text); border: 1px solid var(--upsil-ecru); }
+
+.active-facets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.active-facets__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--upsil-bg-warm);
+  border: 1px solid var(--upsil-ecru);
+  border-radius: 0;
+  font-size: clamp(0.5625rem, 0.7vw + 0.15rem, 0.6875rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  color: var(--upsil-text);
+  transition: border-color 0.15s ease;
+}
+.active-facets__button:hover { border-color: var(--upsil-text); }
+.active-facets__button svg { width: 10px; height: 10px; color: var(--upsil-text-light); }
+
+.product-count { font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem); font-weight: 300; color: var(--upsil-text-light); letter-spacing: 0.04em; }
+.facet-filters__sort .select__select { font-family: var(--upsil-font); font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem); border-radius: 0; border-color: var(--upsil-ecru); padding: 8px 32px 8px 12px; }
+
+/* --------------------------------------------------------------------------
+   22. HEADER TRASPARENTE + STICKY + MENU MOBILE FULL-SCREEN — Mobile First
+   -------------------------------------------------------------------------- */
+
+.header-wrapper {
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* position:fixed è necessario qui perché Shopify JS può impostare position:sticky inline */
+.template-index .section-header {
+  position: fixed !important;
+  top: 38px !important;
+  left: 0; right: 0;
+  width: 100%;
+  z-index: 200;
+  transition: top 0.3s ease, padding 0.3s ease;
+}
+
+.section-header.scrolled-past-header .header {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+/* Specificità 0-4-0: batte qualsiasi regola Dawn a singola/doppia classe */
+.template-index .section-header:not(.scrolled-past-header) .header-wrapper {
+  background: transparent;
+  background-image: none;
+  border-bottom: none;
+  box-shadow: none;
+}
+.template-index .section-header:not(.scrolled-past-header) .header__icon {
+  color: var(--upsil-warm-white);
+}
+.template-index .section-header:not(.scrolled-past-header) .upsil-svg {
+  filter: brightness(0) invert(1);
+  transition: filter 0.35s ease;
+}
+.template-index .section-header:not(.scrolled-past-header) .cart-count-bubble {
+  background: rgba(245,240,235,0.25);
+  color: var(--upsil-warm-white);
+}
+
+.section-header.scrolled-past-header .header-wrapper,
+.section-header.shopify-section-header-sticky .header-wrapper {
+  background: rgba(245, 240, 235, 0.88);
+  background-image: none;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-bottom: none;
+  box-shadow: 0 1px 24px rgba(10,10,10,0.06);
+}
+.template-index .section-header.scrolled-past-header .upsil-svg,
+.template-index .section-header.shopify-section-header-sticky .upsil-svg {
+  filter: none;
+}
+
+.header__icon svg,
+.header .svg-wrapper svg { stroke-width: 1; }
+.header__icon--menu svg { stroke-width: 1; }
+
+/* ── Menu Drawer — Mobile First (Ottimizzato) ──────────────────────────────── */
+
+/* 1. Reset del contenitore: rimuoviamo il padding laterale per far toccare i bordi */
+header-drawer .menu-drawer.gradient {
+  position: fixed;
+  top: 0; left: 0; right: auto;
+  width: 85vw; max-width: 85vw;
+  height: 100dvh; max-height: none;
+  transform: translateX(-100%);
+  transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex; flex-direction: column;
+  justify-content: flex-start; align-items: stretch; /* Stretch per riempire la larghezza */
+  padding: 64px 0 40px; /* Padding solo top/bottom, rimosso il laterale */
+  background: var(--upsil-ecru); background-image: none;
+  z-index: 300;
+  overflow-y: auto; overflow-x: hidden;
+  box-shadow: 4px 0 40px rgba(10,10,10,0.10);
+}
+
+@media (min-width: 750px) {
+  header-drawer .menu-drawer.gradient {
+    width: 380px;
+    max-width: 90vw;
+    padding: 72px 0 48px; /* Solo top/bottom */
+    box-shadow: 4px 0 32px rgba(10,10,10,0.12);
+  }
+}
+
+header-drawer details[open] > .menu-drawer.gradient {
+  transform: translateX(0);
+}
+
+/* 2. Reset degli stati nativi di Dawn (rimuove i riquadri grigi su HOME e LEGGINGS) */
+.menu-drawer__menu-item--active,
+.menu-drawer__menu-item:focus,
+.menu-drawer__close-button:focus,
+.menu-drawer__menu-item:hover,
+.menu-drawer__close-button:hover {
+  background-color: transparent !important; /* Disabilita il background grigio nativo */
+  color: var(--upsil-champagne);
+}
+
+/* 3. Voci menu principali: aggiungiamo qui il padding laterale */
+header-drawer .menu-drawer .menu-drawer__menu-item {
+  font-family: var(--upsil-font);
+  font-size: clamp(1.1rem, 1.2vw + 0.2rem, 1.25rem); /* Leggermente ridimensionato per l'eleganza */
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--upsil-graphite);
+  padding: 18px 28px; /* Padding laterale applicato al singolo elemento */
+  border-bottom: 1px solid rgba(10,10,10,0.06); /* Bordo più delicato */
+  text-decoration: none;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  line-height: 1.1;
+  width: 100%;
+}
+
+@media (min-width: 750px) {
+  header-drawer .menu-drawer .menu-drawer__menu-item {
+    padding: 18px 40px; /* Padding laterale desktop */
+  }
+}
+
+/* 4. Sottomenu e bottone Back ("LEGGINGS") */
+header-drawer .menu-drawer .menu-drawer__submenu {
+  background: var(--upsil-ecru); /* Colore solido per coprire il menu sotto */
+  padding: 0;
+  transform: translateX(-100%);
+  width: 100%;
+}
+
+header-drawer .menu-drawer .menu-drawer__close-button {
+  font-family: var(--upsil-font);
+  font-size: clamp(0.85rem, 1vw, 0.95rem);
+  font-weight: 500; 
+  letter-spacing: 0.15em;
+  text-transform: uppercase; 
+  color: var(--upsil-graphite);
+  background: rgba(10,10,10,0.02); /* Leggerissimo stacco cromatico */
+  border: none;
+  border-bottom: 1px solid rgba(10,10,10,0.06);
+  padding: 20px 28px; /* Stesso padding laterale */
+  cursor: pointer;
+  display: flex; align-items: center; gap: 12px;
+  width: 100%;
+}
+
+@media (min-width: 750px) {
+  header-drawer .menu-drawer .menu-drawer__close-button { padding: 20px 40px; }
+}
+
+/* Fix per i font del sottomenu (Globale per tutti i sottomenu) */
+header-drawer .menu-drawer .menu-drawer__submenu .menu-drawer__menu-item {
+  font-size: clamp(1.15rem, 1.2vw + 0.2rem, 1.3rem) !important; /* Dimensione maggiorata */
+  font-weight: 400; 
+  color: var(--upsil-graphite);
+  padding: 16px 28px 16px 48px; /* Indentazione asimmetrica */
+  border-bottom: 1px solid rgba(10,10,10,0.03); /* Sottile linea di divisione per dare ordine */
+  letter-spacing: 0.05em; 
+  text-transform: uppercase; /* Cambia in 'none' se preferisci mantenere il minuscolo */
+  transition: color 0.25s ease;
+}
+
+@media (min-width: 750px) {
+  header-drawer .menu-drawer .menu-drawer__submenu .menu-drawer__menu-item {
+    padding-left: 60px;
+  }
+}
+
+header-drawer .menu-drawer .menu-drawer__submenu .menu-drawer__menu-item:hover { 
+  color: var(--upsil-champagne) !important; 
+  background-color: transparent !important;
+}
+/* --- FIX 1: Dimensione del pulsante Indietro nel sottomenu --- */
+header-drawer .menu-drawer .menu-drawer__close-button {
+  font-size: clamp(1.05rem, 1.2vw + 0.1rem, 1.15rem) !important; /* Ingrandito per essere proporzionato al sottomenu */
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+
+
+/* 5. Sezione Utility (Login, Lingua, Valuta) */
+header-drawer .menu-drawer .menu-drawer__utility-links {
+  margin-top: auto; /* Spinge la sezione in fondo al drawer */
+  padding: 24px 28px;
+  background: var(--upsil-warm-white); /* Stacco visivo per la zona footer del menu */
+  border-top: 1px solid rgba(10,10,10,0.06);
+  display: flex; flex-direction: column; gap: 16px;
+  width: 100%;
+}
+
+@media (min-width: 750px) {
+  header-drawer .menu-drawer .menu-drawer__utility-links { padding: 24px 40px; }
+}
+
+header-drawer .menu-drawer .menu-drawer__account {
+  font-size: clamp(0.75rem, 0.8vw + 0.2rem, 0.85rem);
+  font-weight: 600; 
+  letter-spacing: 0.15em;
+  text-transform: uppercase; 
+  color: var(--upsil-graphite);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+header-drawer .menu-drawer .menu-drawer__account:hover { color: var(--upsil-champagne); }
+
+/* --------------------------------------------------------------------------
+   23. PLP LOOKBOOK — FILTER BAR + MOBILE-FACETS PILLS + SWATCH CIRCOLARI
+   Mobile First: base mobile, poi @media (min-width: 750px) per desktop
+   -------------------------------------------------------------------------- */
+
+/* Mobile-first: row-gap ridotto su mobile, più ampio su desktop */
+#product-grid.grid { row-gap: 36px; }
+@media (min-width: 750px) { #product-grid.grid { row-gap: 48px; } }
+
+/* Filter bar desktop */
+@media (min-width: 750px) {
+  .facets-container-drawer {
+    display: flex; align-items: center;
+    border-top: 1px solid rgba(10,10,10,0.08);
+    border-bottom: 1px solid rgba(10,10,10,0.08);
+    padding: 12px 0; margin-bottom: 36px; gap: 0;
+  }
+  .facets-container-drawer .mobile-facets__wrapper { flex: 1 1 auto; min-width: 0; }
+  .facets-container-drawer > .facets { flex: none; }
+  .facets-container-drawer > .product-count { flex: none; }
+}
+
+/* Filter bar mobile: bordi e spacing */
+.facets-container-drawer .mobile-facets__open-wrapper {
+  border-top: 1px solid rgba(10,10,10,0.08);
+  border-bottom: 1px solid rgba(10,10,10,0.08);
+  padding: 12px 0; margin-bottom: 16px;
+}
+.facets-container-drawer { margin-bottom: 20px; }
+@media (min-width: 750px) {
+  .facets-container-drawer .mobile-facets__open-wrapper { border: none; padding: 0; margin-bottom: 0; }
+  .facets-container-drawer { margin-bottom: 0; }
+}
+
+/* Open wrapper: .facets__summary concatenata per specificità 0-2-0 */
+.mobile-facets__open-wrapper.facets__summary {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; background: none;
+  border-left: none; border-right: none;
+  padding-left: 0; padding-right: 0;
+  margin-left: 0; margin-right: 0;
+  cursor: pointer; list-style: none; gap: 0;
+}
+.mobile-facets__open-wrapper.facets__summary::-webkit-details-marker { display: none; }
+
+/* Bottone "Filtra": .mobile-facets__open.link per specificità 0-2-0 */
+.mobile-facets__open.link {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 0; border: none; border-radius: 0; background: none;
+  font-family: var(--upsil-font);
+  font-size: clamp(0.5625rem, 0.7vw + 0.15rem, 0.6875rem);
+  font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--upsil-text);
+  transition: color 0.18s ease;
+}
+.mobile-facets__open.link:hover { color: var(--upsil-champagne); }
+
+/* svg dentro il bottone filtra */
+.mobile-facets__open .svg-wrapper svg { width: 14px; height: 14px; stroke-width: 1; }
+
+.mobile-facets__open .count {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--upsil-accent); color: var(--upsil-black);
+  font-size: clamp(0.5rem, 0.6vw + 0.1rem, 0.625rem); line-height: 1;
+}
+
+/* Pulsante chiudi nel wrapper: specificità 0-2-0 grazie al parent */
+.mobile-facets__open-wrapper .mobile-facets__close {
+  padding: 0; display: flex; align-items: center;
+  color: var(--upsil-text-light); background: none; border: none;
+}
+.mobile-facets__open-wrapper .mobile-facets__close:hover { color: var(--upsil-text); }
+.mobile-facets__open-wrapper .mobile-facets__close .svg-wrapper svg { width: 16px; height: 16px; }
+
+/* Sort bar — IDs hanno specificità 1-0-0, nessun !important necessario */
+.facets-container-drawer > .facets.small-hide { padding-left: 28px; border-left: 1px solid rgba(10,10,10,0.06); }
+#FacetSortDrawerForm .facets__form { display: flex; align-items: center; }
+#FacetSortDrawerForm .facet-filters.sorting { display: flex; align-items: center; gap: 8px; padding: 0; }
+#FacetSortDrawerForm .facet-filters__field { display: flex; align-items: center; gap: 8px; }
+#FacetSortDrawerForm .facet-filters__label {
+  font-size: clamp(0.5rem, 0.6vw + 0.1rem, 0.625rem);
+  font-weight: 400; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--upsil-text-light);
+  margin: 0; padding: 0; white-space: nowrap;
+}
+#FacetSortDrawerForm .facet-filters__label label { font-size: inherit; font-weight: inherit; color: inherit; }
+#FacetSortDrawerForm .select { display: flex; align-items: center; border: none; background: none; }
+#FacetSortDrawerForm .facet-filters__sort.select__select {
+  font-family: var(--upsil-font);
+  font-size: clamp(0.5625rem, 0.7vw + 0.15rem, 0.6875rem);
+  font-weight: 400; letter-spacing: 0.06em; color: var(--upsil-text);
+  border: none; border-radius: 0; background: none;
+  padding: 0 22px 0 0; height: auto; min-height: 0;
+  cursor: pointer; outline: none;
+}
+
+.facets-container-drawer > .product-count.light { padding-left: 20px; border-left: 1px solid rgba(10,10,10,0.06); margin: 0; }
+.facets-container-drawer .product-count .product-count__text {
+  font-size: clamp(0.5625rem, 0.7vw + 0.15rem, 0.6875rem);
+  font-weight: 300; letter-spacing: 0.04em; color: var(--upsil-text-light);
+  margin: 0; padding: 0; white-space: nowrap;
+}
+
+/* Pill chips: .mobile-facets__list come parent → specificità 0-2-0 */
+.mobile-facets__list { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0 20px; list-style: none; margin: 0; }
+.mobile-facets__submenu.gradient { background: var(--upsil-bg); background-image: none; }
+
+.mobile-facets__checkbox {
+  appearance: none; -webkit-appearance: none;
+  position: absolute; width: 0; height: 0;
+  margin: 0; padding: 0; border: 0; opacity: 0; pointer-events: none;
+}
+
+.mobile-facets__highlight { display: none; }
+.mobile-facets__label > svg { display: none; }
+
+.mobile-facets__list .mobile-facets__label {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 7px 14px;
+  border: 1px solid var(--upsil-ecru); border-radius: 0;
+  font-family: var(--upsil-font);
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  font-weight: 400; letter-spacing: 0.06em; color: var(--upsil-text);
+  cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
+  user-select: none; background: var(--upsil-bg);
+  line-height: 1.2; white-space: nowrap;
+}
+.mobile-facets__list .mobile-facets__label:hover { border-color: var(--upsil-text); }
+.mobile-facets__list .mobile-facets__label.active { border-color: var(--upsil-accent); font-weight: 600; }
+.mobile-facets__list .mobile-facets__label.disabled { opacity: 0.38; cursor: not-allowed; pointer-events: none; }
+
+/* — Swatch circolari ---- */
+.swatch-input__input.swatch-input__input {
+  position: absolute;
+  clip: rect(0 0 0 0);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.swatch-input__label.swatch-input__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  padding: 3px;
+  cursor: pointer;
+  transition: border-color 0.18s ease;
+  box-sizing: border-box;
+}
+.swatch-input__label.swatch-input__label:hover { border-color: rgba(10,10,10,0.3); }
+
+.swatch-input__label.swatch-input__label .swatch {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--swatch--background);
+  background-size: cover;
+  background-position: var(--swatch-focal-point, center);
+  border: 1px solid rgba(10,10,10,0.07);
+  box-sizing: border-box;
+}
+
+.swatch-input__label.swatch-input__label .swatch--unavailable {
+  background: var(--upsil-ecru);
+  position: relative;
+  overflow: hidden;
+}
+.swatch-input__label.swatch-input__label .swatch--unavailable::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: -10%;
+  width: 120%;
+  height: 1px;
+  background: rgba(10,10,10,0.22);
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.swatch-input__input:checked + .swatch-input__label.swatch-input__label {
+  border-color: var(--upsil-accent);
+}
+
+.swatch-input__input:disabled + .swatch-input__label.swatch-input__label,
+.swatch-input__input.visually-disabled + .swatch-input__label.swatch-input__label {
+  opacity: 0.38;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.template-collection .shopify-section > .gradient.gradient {
+  background-image: none;
+}
+
+.loading-overlay.loading-overlay {
+  background: rgba(245,240,235,0.6);
+  backdrop-filter: blur(2px);
+}
+.loading-overlay.gradient {
+  background: rgba(245,240,235,0.6);
+  background-image: none;
+}
+.spinner { stroke: var(--upsil-accent); }
+
+/* =========================================================
+   24. UPSIL HOME — WRAP + HERO EXTRAS
+   ========================================================= */
+
+.upsil-wrap {
+  font-family: var(--upsil-font);
+  background-color: var(--upsil-warm-white);
+  color: var(--upsil-black);
+  line-height: 1.6;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+.upsil-wrap * { box-sizing: border-box; }
+
+.upsil-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Hero background via CSS custom properties set inline on element */
+.upsil-hero { background-image: var(--hero-bg-mobile, none); }
+@media (min-width: 768px) {
+  .upsil-hero { background-image: var(--hero-bg-desktop, var(--hero-bg-mobile, none)); }
+}
+
+.upsil-home-hero__badge {
+  background: transparent;
+  color: var(--upsil-champagne);
+  padding: 0 0 0 14px;
+  border-left: 2px solid var(--upsil-champagne);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  border-radius: 0;
+  display: inline-block;
+  margin-bottom: 28px;
+}
+
+.upsil-home-hero__sub {
+  margin: 0 0 30px;
+  opacity: 0.95;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.upsil-home-hero__cta {
+  display: inline-block;
+  background: var(--upsil-warm-white);
+  color: var(--upsil-black);
+  padding: 16px 45px;
+  font-size: clamp(0.75rem, 0.8vw + 0.35rem, 0.875rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  border-radius: 0;
+  transition: transform 0.45s ease, background 0.45s ease;
+}
+.upsil-home-hero__cta:hover {
+  transform: translateY(-3px);
+  background: var(--upsil-champagne);
+  color: var(--upsil-black);
+}
+
+/* =========================================================
+   25. UPSIL HOME — PRICING / PROMO 3×2
+   ========================================================= */
+
+.upsil-pricing-sec {
+  padding: 6rem 4rem 6rem 8%;
+  background: var(--upsil-warm-white);
+  border-bottom: 1px solid var(--upsil-ecru);
+}
+.upsil-home-sec-title {
+  margin: 0;
+  word-break: keep-all;
+}
+.upsil-home-sec-title::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 3px;
+  background: var(--upsil-champagne);
+  margin: 15px 0 0;
+}
+.upsil-home-sec-desc {
+  margin-top: 15px;
+  color: var(--upsil-graphite);
+}
+.upsil-tiers-container {
+  display: flex;
+  justify-content: flex-start;
+  gap: 20px;
+  max-width: 100%;
+  margin: 40px 0 0;
+  flex-wrap: wrap;
+}
+.upsil-tier-card {
+  flex: 1 1 280px;
+  min-width: 260px;
+  max-width: none;
+  background: var(--upsil-warm-white);
+  border: 1px solid var(--upsil-ecru);
+  border-radius: 0;
+  padding: 30px 24px;
+  position: relative;
+  transition: transform 0.45s ease;
+}
+.upsil-tier-card * { word-break: keep-all; overflow-wrap: normal; }
+.upsil-tier-card:hover { transform: translateY(-4px); border-color: var(--upsil-champagne); }
+.upsil-tier-card--featured {
+  border: 2px solid var(--upsil-champagne);
+  background: var(--upsil-ecru);
+  transform: scale(1.03);
+  z-index: 2;
+}
+.upsil-tier-badge {
+  position: absolute;
+  top: -12px; left: 20px;
+  background: var(--upsil-champagne);
+  color: var(--upsil-black);
+  padding: 5px 15px;
+  border-radius: 0;
+  font-size: clamp(0.5625rem, 0.6vw + 0.25rem, 0.6875rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.upsil-tier-header {
+  font-size: clamp(0.875rem, 1.2vw + 0.4rem, 1.125rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+  white-space: nowrap;
+}
+.upsil-tier-price {
+  font-size: clamp(1.5rem, 3vw + 0.5rem, 2.25rem);
+  font-weight: 900;
+  color: var(--upsil-black);
+  margin-bottom: 5px;
+  line-height: 1.15;
+}
+.upsil-tier-save {
+  display: inline-block;
+  background: var(--upsil-black);
+  color: var(--upsil-warm-white);
+  padding: 4px 10px;
+  border-radius: 0;
+  font-size: clamp(0.5625rem, 0.6vw + 0.25rem, 0.6875rem);
+  font-weight: 700;
+  margin-bottom: 20px;
+  white-space: nowrap;
+}
+.upsil-tier-unit {
+  font-size: clamp(0.75rem, 0.8vw + 0.3rem, 0.875rem);
+  color: var(--upsil-graphite);
+  border-top: 1px solid var(--upsil-ecru);
+  padding-top: 15px;
+  margin-top: 15px;
+}
+.upsil-home-cta {
+  display: block;
+  width: fit-content;
+  margin: 40px auto 0;
+  background: var(--upsil-black);
+  color: var(--upsil-warm-white);
+  padding: 18px 40px;
+  font-size: clamp(0.75rem, 0.8vw + 0.35rem, 0.875rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  border-radius: 0;
+  transition: transform 0.45s ease, background 0.45s ease;
+  white-space: nowrap;
+}
+.upsil-home-cta:hover {
+  background: var(--upsil-champagne);
+  color: var(--upsil-black);
+  transform: translateY(-3px);
+}
+.upsil-mix-match-msg {
+  margin-top: 15px;
+  color: var(--upsil-graphite);
+  font-style: italic;
+  text-align: center;
+}
+
+/* =========================================================
+   26. UPSIL HOME — SERVICES STRIP
+   ========================================================= */
+
+.upsil-services-sec {
+  padding: 6rem 4rem 8rem 8%;
+  background: var(--upsil-ecru);
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+  position: relative;
+  z-index: 1;
+}
+.upsil-serv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem 4rem;
+  max-width: 100%;
+  width: 100%;
+}
+.upsil-serv-item { display: flex; align-items: flex-start; gap: 18px; }
+.upsil-serv-icon {
+  flex-shrink: 0;
+  width: 36px; height: 36px;
+  color: var(--upsil-graphite);
+  display: flex; align-items: center;
+}
+.upsil-serv-info h4 {
+  margin: 0 0 5px;
+  word-break: keep-all;
+}
+.upsil-serv-info p {
+  margin: 0;
+  color: var(--upsil-graphite);
+}
+
+/* =========================================================
+   27. UPSIL HOME — PRODUCT GRID
+   ========================================================= */
+
+.upsil-grid-sec { padding: 5rem 0 6rem; background: var(--upsil-warm-white); }
+.upsil-grid-header { text-align: left; margin-bottom: 3rem; padding: 0 8%; }
+@media (min-width: 990px) {
+  .upsil-grid-header { padding-left: 0; padding-right: 0; }
+}
+.upsil-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  justify-content: flex-start;
+}
+.upsil-card {
+  flex: 0 0 25%;
+  max-width: 25%;
+  background: var(--upsil-warm-white);
+  border: 1px solid var(--upsil-ecru);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.45s ease;
+}
+.upsil-card:hover {
+  transform: translateY(-4px);
+  z-index: 10;
+  border-color: var(--upsil-champagne);
+}
+.upsil-card-img-wrap {
+  position: relative;
+  padding-bottom: 130%;
+  background: var(--upsil-ecru);
+  overflow: hidden;
+}
+.upsil-card-img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s;
+}
+.upsil-card:hover .upsil-card-img { transform: scale(1.05); }
+.upsil-card-badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  background: var(--upsil-warm-white);
+  color: var(--upsil-black);
+  padding: 4px 10px;
+  font-size: clamp(0.5rem, 0.55vw + 0.2rem, 0.625rem);
+  font-weight: 800;
+  border-radius: 0;
+  text-transform: uppercase;
+  z-index: 20;
+}
+.upsil-card-info {
+  padding: 20px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.upsil-card-title {
+  font-size: clamp(0.8125rem, 0.9vw + 0.35rem, 0.9375rem);
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--upsil-black);
+  line-height: 1.4;
+}
+.upsil-card-price {
+  font-size: clamp(0.875rem, 1vw + 0.3rem, 1rem);
+  font-weight: 400;
+  color: var(--upsil-graphite);
+  margin-bottom: 15px;
+}
+.upsil-card-price strong { font-weight: 800; color: var(--upsil-black); }
+.upsil-card-price s {
+  font-size: clamp(0.875rem, 1vw + 0.3rem, 1rem);
+  color: var(--upsil-graphite);
+  margin-left: 6px;
+  font-weight: 500;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.upsil-card-btn {
+  margin-top: auto;
+  background: var(--upsil-black);
+  color: var(--upsil-warm-white);
+  border: none;
+  padding: 12px;
+  width: 100%;
+  text-align: center;
+  font-size: clamp(0.625rem, 0.7vw + 0.25rem, 0.75rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 0;
+  cursor: pointer;
+  font-family: var(--upsil-font);
+  transition: background 0.45s ease, color 0.45s ease;
+}
+.upsil-card-btn:hover { background: var(--upsil-champagne); color: var(--upsil-black); }
+.upsil-card-btn.is-added { background: var(--upsil-graphite); }
+
+/* =========================================================
+   28. UPSIL HOME — BRAND STORY
+   ========================================================= */
+
+.upsil-story-wrapper {
+  background: var(--upsil-ecru);
+  padding: 8rem 4rem 8rem 8%;
+  border-bottom: 1px solid var(--upsil-ecru);
+}
+.upsil-story-container {
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+.upsil-story-logo {
+  flex: 1;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 20px 20px 20px 0;
+  border-right: 1px solid var(--upsil-ecru);
+}
+.upsil-story-logo img { width: 100%; max-width: 300px; object-fit: contain; }
+.upsil-story-text { flex: 1.5; }
+.upsil-hl-story-title {
+  margin-bottom: 25px;
+}
+.upsil-story-p {
+  color: var(--upsil-graphite);
+  margin-bottom: 20px;
+}
+.upsil-hl-story-mission {
+  margin-top: 30px;
+  border-left: 3px solid var(--upsil-champagne);
+  padding-left: 15px;
+  color: var(--upsil-graphite);
+}
+
+/* =========================================================
+   29. UPSIL HOME — WHY US
+   ========================================================= */
+
+.upsil-why-sec { padding: 8rem 4rem 6rem 8%; background: var(--upsil-warm-white); }
+.upsil-why-grid {
+  display: grid;
+  grid-template-columns: 3fr 4fr 3fr;
+  gap: 3rem 4rem;
+  max-width: 100%;
+  margin: 3rem 0 0;
+}
+.upsil-why-card {
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--upsil-ecru);
+  border-radius: 0;
+  transition: transform 0.45s ease;
+}
+.upsil-why-card:hover { transform: translateY(-4px); }
+.upsil-why-icon {
+  width: 36px; height: 36px;
+  margin-bottom: 20px;
+  color: var(--upsil-champagne);
+  display: flex; align-items: center;
+}
+.upsil-why-card h4 {
+  margin-bottom: 12px;
+}
+.upsil-why-card p {
+  color: var(--upsil-graphite);
+}
+
+/* =========================================================
+   30. UPSIL HOME — EDITORIAL GRID
+   ========================================================= */
+
+.upsil-extra-sec { background: var(--upsil-black); }
+.upsil-extra-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  padding: 15px;
+}
+.upsil-extra-item {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  border-radius: 0;
+  display: block;
+  text-decoration: none;
+  cursor: pointer;
+}
+.upsil-extra-item:last-child:nth-child(odd) {
+  grid-column: span 2;
+  aspect-ratio: 8/5;
+}
+.upsil-extra-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+  display: block;
+}
+.upsil-extra-item:hover .upsil-extra-img { transform: scale(1.1); }
+.upsil-extra-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10,10,10,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: background 0.3s;
+}
+.upsil-extra-item:hover .upsil-extra-overlay { background: rgba(10,10,10,0.1); }
+.upsil-extra-text {
+  color: var(--upsil-warm-white);
+  font-size: clamp(1.2rem, 4vw, 2.2rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(10,10,10,0.4);
+  letter-spacing: 0.12em;
+  text-align: center;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* =========================================================
+   31. UPSIL HOME — QUICKSHOP MODAL
+   ========================================================= */
+
+.upsil-qs-modal {
+  display: none;
+  position: fixed;
+  z-index: 2147483647;
+  inset: 0;
+  background: rgba(10,10,10,0.6);
+  backdrop-filter: blur(3px);
+  align-items: center;
+  justify-content: center;
+  font-family: var(--upsil-font);
+  padding: 15px;
+}
+.upsil-qs-modal.open { display: flex; }
+.upsil-qs-box {
+  background: var(--upsil-warm-white);
+  width: 95%;
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(10,10,10,0.3);
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+}
+.upsil-qs-close {
+  position: absolute;
+  top: 12px; right: 12px;
+  cursor: pointer;
+  z-index: 20;
+  background: var(--upsil-warm-white);
+  color: var(--upsil-graphite);
+  width: 32px; height: 32px;
+  border-radius: 0;
+  border: 1px solid var(--upsil-ecru);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.upsil-qs-close:hover {
+  background: var(--upsil-graphite);
+  color: var(--upsil-warm-white);
+  border-color: var(--upsil-graphite);
+}
+.upsil-qs-gallery {
+  position: relative;
+  width: 100%;
+  flex-shrink: 0;
+  background: var(--upsil-ecru);
+}
+.upsil-qs-slider {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.upsil-qs-slider::-webkit-scrollbar { display: none; }
+.upsil-qs-slide {
+  flex: 0 0 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  background: var(--upsil-ecru);
+}
+.upsil-qs-slide img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.upsil-qs-nav {
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  background: rgba(245,240,235,0.88);
+  border: 1px solid var(--upsil-ecru);
+  width: 32px; height: 32px;
+  border-radius: 0;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10;
+  color: var(--upsil-black);
+  transition: background 0.18s ease;
+}
+.upsil-qs-nav:hover { background: var(--upsil-warm-white); }
+.upsil-qs-nav.prev { left: 10px; }
+.upsil-qs-nav.next { right: 10px; }
+.upsil-qs-content {
+  padding: 20px 25px;
+  overflow-y: auto;
+  flex-grow: 1;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.upsil-qs-content::-webkit-scrollbar { display: none; }
+.upsil-qs-title {
+  font-size: clamp(0.9rem, 1.2vw + 0.4rem, 1.125rem);
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.upsil-qs-price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 15px; }
+.upsil-qs-price {
+  font-size: clamp(1.1rem, 1.5vw + 0.5rem, 1.5rem);
+  font-weight: 800;
+  color: var(--upsil-champagne);
+}
+.upsil-qs-compare-price {
+  font-size: clamp(0.75rem, 0.8vw + 0.3rem, 0.875rem);
+  color: var(--upsil-text-light);
+  text-decoration: line-through;
+  font-weight: 600;
+}
+.upsil-qs-option-label {
+  font-size: clamp(0.625rem, 0.7vw + 0.2rem, 0.75rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  display: block;
+  color: var(--upsil-black);
+}
+.upsil-qs-selected-val {
+  font-weight: 400;
+  color: var(--upsil-text-light);
+  margin-left: 3px;
+  text-transform: capitalize;
+}
+.upsil-qs-options { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
+.upsil-qs-opt-btn {
+  border: 1px solid var(--upsil-ecru);
+  padding: 10px 12px;
+  min-width: 50px;
+  text-align: center;
+  font-size: clamp(0.75rem, 0.8vw + 0.3rem, 0.875rem);
+  border-radius: 2px;
+  cursor: pointer;
+  background: var(--upsil-warm-white);
+  flex: 1;
+  font-weight: 600;
+  max-width: 100px;
+  font-family: var(--upsil-font);
+}
+.upsil-qs-opt-btn.selected {
+  background: var(--upsil-black);
+  color: var(--upsil-warm-white);
+  border-color: var(--upsil-black);
+}
+.upsil-qs-add-btn {
+  width: 100%;
+  background: var(--upsil-black);
+  color: var(--upsil-warm-white);
+  padding: 16px;
+  border: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 0;
+  cursor: pointer;
+  margin-top: 10px;
+  font-size: clamp(0.75rem, 0.8vw + 0.35rem, 0.875rem);
+  font-family: var(--upsil-font);
+  transition: background 0.45s ease;
+}
+.upsil-qs-add-btn:hover { background: var(--upsil-graphite); }
+.upsil-qs-add-btn.is-added { background: var(--upsil-graphite); }
+.upsil-qs-error {
+  color: var(--upsil-accent-alt);
+  font-size: clamp(0.625rem, 0.7vw + 0.2rem, 0.75rem);
+  display: none;
+  margin-top: 5px;
+  text-align: center;
+}
+.upsil-qs-color {
+  display: inline-block;
+  width: 38px; height: 38px;
+  flex: 0 0 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 1px solid var(--upsil-ecru);
+  background-size: cover;
+  background-position: center;
+  background-color: var(--upsil-ecru);
+  box-sizing: border-box;
+}
+.upsil-qs-color.selected {
+  border: 3px solid var(--upsil-black);
+  box-shadow: 0 0 0 2px var(--upsil-warm-white), 0 0 0 5px var(--upsil-black);
+}
+
+@media (min-width: 769px) {
+  .upsil-qs-box { max-width: 900px; flex-direction: row; height: 550px; }
+  .upsil-qs-gallery { width: 50%; height: 100%; border-right: 1px solid var(--upsil-ecru); }
+  .upsil-qs-content { width: 50%; padding: 40px; display: flex; flex-direction: column; justify-content: flex-start; overflow-y: auto; }
+  .upsil-qs-add-btn { margin-top: 20px; }
+}
+.upsil-qs-color {
+  display: inline-block !important;
+  visibility: visible !important;
+}
+@media (max-width: 768px) {
+  .upsil-qs-modal { padding: 10px; align-items: flex-end; }
+  .upsil-qs-box { width: 100%; max-width: 100%; max-height: calc(100dvh - 20px); height: calc(100dvh - 20px); border-radius: 0; }
+  .upsil-qs-gallery { height: 38vh; min-height: 220px; }
+  .upsil-qs-content { padding: 20px 25px; flex: 1; }
+}
+
+/* ── Home responsive ────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .upsil-card { flex: 0 0 33.33%; max-width: 33.33%; }
+}
+@media (max-width: 768px) {
+  .upsil-hero { height: 65vh; min-height: 500px; background-position: center center; }
+  .upsil-hero-content { padding: 0 4% 3rem 6%; }
+  .upsil-tier-card--featured { transform: scale(1); margin: 10px 0; }
+  .upsil-story-container { flex-direction: column-reverse; gap: 30px; }
+  .upsil-story-logo { border-right: none; border-bottom: 1px solid var(--upsil-ecru); width: 100%; }
+  .upsil-extra-grid { grid-template-columns: 1fr; gap: 10px; padding: 10px; }
+  .upsil-extra-item { grid-column: span 1 !important; aspect-ratio: 4/5; }
+  .upsil-extra-text { font-size: clamp(1.2rem, 10vw, 3rem); }
+  .upsil-grid {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 0 20px;
+    gap: 15px;
+    scroll-snap-type: x mandatory;
+  }
+  .upsil-card {
+    flex: 0 0 260px;
+    max-width: 260px;
+    scroll-snap-align: center;
+    border: 1px solid var(--upsil-ecru);
+  }
+  .upsil-serv-grid { grid-template-columns: 1fr; }
+  .upsil-services-sec { clip-path: none; padding-bottom: 4rem; }
+  .upsil-why-grid { grid-template-columns: 1fr; }
+  .upsil-pricing-sec { padding: 3rem 5% 3rem 6%; }
+  .upsil-story-wrapper { padding: 4rem 5% 4rem 6%; }
+  .upsil-why-sec { padding: 4rem 5% 3rem 6%; }
+}
+@media (min-width: 990px) {
+  .upsil-pricing-sec, .upsil-services-sec, .upsil-grid-sec, .upsil-story-wrapper, .upsil-why-sec {
+    padding-left: max(8%, calc((100vw - 1300px) / 2));
+    padding-right: max(8%, calc((100vw - 1300px) / 2));
+  }
+  .upsil-pricing-sec   { padding-top: 4rem;  padding-bottom: 4rem; }
+  .upsil-services-sec  { padding-top: 4rem;  padding-bottom: 5rem; }
+  .upsil-services-sec .upsil-serv-grid { grid-template-columns: repeat(3, 1fr); gap: 2.5rem 3rem; }
+  .upsil-grid-sec      { padding-top: 4rem;  padding-bottom: 4rem; }
+  .upsil-story-wrapper { padding-top: 5rem;  padding-bottom: 5rem; }
+  .upsil-why-sec       { padding-top: 5rem;  padding-bottom: 4rem; }
+  .upsil-hero-content {
+    padding-left: max(8%, calc((100vw - 1300px) / 2));
+    max-width: 100%;
+  }
+  .u-hero-title {
+    font-size: clamp(3rem, 5vw, 6rem) !important;
+    white-space: nowrap;
+  }
+  .upsil-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding: 0;
+  }
+  .upsil-card { max-width: 100% !important; height: 100%; }
+  .upsil-tiers-container { gap: 40px; max-width: 100%; }
+  .upsil-tier-card { min-height: 250px; display: flex; flex-direction: column; justify-content: center; }
+}
+
+/* ==========================================================================
+   DESKTOP TYPE SCALE — gerarchia uniforme ≥990px
+   L1 Titoli di sezione  → 2.75rem  (44px)
+   L2 Descrizioni        → 1.375rem (22px)
+   L3 Label card/item    → 1.0625rem (17px)
+   L4 Corpo card/item    → 1.0625rem (17px)
+   L5 Badge/micro        → 0.875rem (14px)
+   ========================================================================== */
+@media (min-width: 990px) {
+  /* — Tier cards ------------------------------------------------------------ */
+  .upsil-tier-header,
+  .upsil-card-title {
+    font-size: clamp(1rem, 1.1vw + 0.25rem, 1.0625rem);
+  }
+
+  .upsil-tier-unit,
+  .upsil-card-price,
+  .upsil-card-price s {
+    font-size: clamp(1rem, 1.1vw + 0.2rem, 1.0625rem);
+    line-height: 1.65;
+  }
+
+  /* — CTA ------------------------------------------------------------------- */
+  .upsil-home-cta       { font-size: clamp(0.9375rem, 1vw + 0.3rem, 1.0625rem); }
+  .upsil-home-hero__cta { font-size: clamp(0.9375rem, 1vw + 0.3rem, 1.0625rem); }
+
+  /* — Badge/etichette ------------------------------------------------------- */
+  .upsil-tier-badge,
+  .upsil-tier-save      { font-size: clamp(0.75rem, 0.85vw + 0.2rem, 0.875rem); }
+  .upsil-card-badge     { font-size: clamp(0.6875rem, 0.75vw + 0.2rem, 0.8125rem); }
+  .upsil-card-btn       { font-size: clamp(0.8125rem, 0.85vw + 0.25rem, 0.9375rem); }
+
+  /* — Quickshop modal ------------------------------------------------------- */
+  .upsil-qs-option-label { font-size: clamp(0.875rem, 0.9vw + 0.2rem, 0.9375rem); }
+  .upsil-qs-opt-btn      { font-size: clamp(0.875rem, 0.95vw + 0.25rem, 1rem); }
+  .upsil-qs-add-btn      { font-size: clamp(0.9375rem, 1vw + 0.3rem, 1.0625rem); }
+
+}
+
+/* ── HEADER: LOGO E ICONE ── */
+
+.header__heading-logo,
+.header__heading-link {
+  filter: none;
+}
+.template-index .section-header:not(.scrolled-past-header) .header__heading-logo,
+.template-index .section-header:not(.scrolled-past-header) .header__heading-link {
+  filter: drop-shadow(0 1px 4px rgba(0,0,0,0.28));
+}
+.section-header.scrolled-past-header .header__heading-logo,
+.section-header.scrolled-past-header .header__heading-link {
+  filter: none;
+}
+
+.header__icon {
+  flex-shrink: 0;
+}
+.header__icon svg {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px;
+  min-height: 24px;
+  flex-shrink: 0;
+  filter: none !important;
+}
+
+/* Cart icon — viewBox 40×40, contenuto occupa y 6.5→28.75 (~56%).
+   A 24px il visibile sarebbe ~13px. Con 44px → ~24.5px, allineato alle altre icone. */
+#cart-icon-bubble {
+  overflow: visible !important;
+}
+#cart-icon-bubble svg {
+  width: 44px !important;
+  height: 44px !important;
+}
+
+.template-index .section-header:not(.scrolled-past-header) .header__icon svg {
+  color: var(--upsil-warm-white) !important;
+}
+.section-header.scrolled-past-header .header__icon svg,
+.section-header.shopify-section-header-sticky .header__icon svg {
+  color: var(--upsil-black) !important;
+}
+
+/* --------------------------------------------------------------------------
+   32. POPUP NEWSLETTER (upsil-popup.liquid)
+   -------------------------------------------------------------------------- */
+.upsil-popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-family: var(--upsil-font);
+}
+.upsil-popup:not([hidden]) { display: flex; }
+
+.upsil-popup__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10,10,10,0.65);
+  backdrop-filter: blur(4px);
+}
+.upsil-popup__box {
+  position: relative;
+  z-index: 1;
+  background: var(--upsil-warm-white);
+  border-radius: 0;
+  width: 100%;
+  max-width: 480px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(10,10,10,0.28);
+  transform: scale(0.92) translateY(14px);
+  opacity: 0;
+  transition: transform 0.38s cubic-bezier(.16,1,.3,1), opacity 0.35s ease;
+}
+.upsil-popup--open .upsil-popup__box {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+.upsil-popup--has-image .upsil-popup__box {
+  max-width: 780px;
+  display: flex;
+  flex-direction: row;
+}
+.upsil-popup__img-col { flex: 0 0 46%; min-height: 360px; overflow: hidden; }
+.upsil-popup__img-col img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.upsil-popup__close {
+  position: absolute; top: 12px; right: 12px; z-index: 10;
+  background: var(--upsil-ecru);
+  border: 1px solid var(--upsil-ecru);
+  border-radius: 0;
+  width: 32px; height: 32px; cursor: pointer;
+  color: var(--upsil-graphite);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.upsil-popup__close:hover {
+  background: var(--upsil-graphite);
+  color: var(--upsil-warm-white);
+  border-color: var(--upsil-graphite);
+}
+
+.upsil-popup__content { flex: 1; padding: 48px 36px 32px; }
+
+.upsil-popup__eyebrow {
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--upsil-champagne);
+  font-weight: 700;
+  margin: 0 0 12px;
+  display: block;
+}
+.upsil-popup__title {
+  font-weight: 300;
+  text-transform: uppercase;
+  line-height: 1.15;
+  margin: 0 0 12px;
+  color: var(--upsil-graphite);
+  letter-spacing: -0.02em;
+}
+.upsil-popup__text {
+  color: var(--upsil-text-light);
+  line-height: 1.65;
+  margin: 0 0 24px;
+}
+
+.upsil-popup__input-row {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--upsil-ecru);
+  border-radius: 0;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.upsil-popup__input {
+  flex: 1;
+  border: none;
+  padding: 13px 14px;
+  font-family: var(--upsil-font);
+  outline: none;
+  background: var(--upsil-warm-white);
+  color: var(--upsil-graphite);
+  min-width: 0;
+}
+.upsil-popup__submit {
+  background: var(--upsil-accent);
+  color: var(--upsil-black);
+  border: none;
+  padding: 13px 18px;
+  white-space: nowrap;
+  font-family: var(--upsil-font);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.upsil-popup__submit:hover { opacity: 0.88; }
+
+.upsil-popup__success {
+  color: var(--upsil-champagne);
+  font-weight: 600;
+  padding: 14px 0;
+  margin-bottom: 8px;
+}
+.upsil-popup__skip {
+  display: block;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--upsil-font);
+  color: var(--upsil-text-light);
+  text-decoration: underline;
+  margin: 10px auto 0;
+  padding: 0;
+  width: 100%;
+  text-align: center;
+  line-height: 1.5;
+}
+.upsil-popup__skip:hover { color: var(--upsil-graphite); }
+
+@media (max-width: 620px) {
+  .upsil-popup--has-image .upsil-popup__box { flex-direction: column; }
+  .upsil-popup__img-col { min-height: 0; max-height: 200px; }
+  .upsil-popup__content { padding: 32px 24px 24px; }
+}
+
+/* --------------------------------------------------------------------------
+   33. TICKER (upsil-ticker.liquid)
+   -------------------------------------------------------------------------- */
+.upsil-ticker {
+  background: var(--ticker-bg, var(--upsil-black));
+  color: var(--ticker-color, var(--upsil-warm-white));
+  overflow: hidden;
+  white-space: nowrap;
+  height: var(--ticker-height, 38px);
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 210;
+}
+.upsil-ticker__track {
+  display: inline-flex;
+  animation: upsil-ticker-scroll var(--ticker-speed, 30s) linear infinite;
+  will-change: transform;
+}
+.upsil-ticker__track:hover { animation-play-state: paused; }
+
+@keyframes upsil-ticker-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upsil-ticker__track { animation: none; }
+}
+
+.upsil-ticker__item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--ticker-gap, 40px);
+  white-space: nowrap;
+  color: var(--ticker-color, var(--upsil-warm-white));
+  text-decoration: none;
+}
+a.upsil-ticker__item:hover { opacity: 0.72; }
+
+.upsil-ticker__sep {
+  display: inline-block;
+  margin: 0 4px;
+  opacity: 0.45;
+  font-size: 0.85em;
+}
+
+/* --------------------------------------------------------------------------
+   34. COLLECTION BANNER (main-collection-banner.liquid)
+   -------------------------------------------------------------------------- */
+.collection-hero__title {
+  font-family: var(--upsil-font);
+  font-size: clamp(2.2rem, 4.95vw + 0.55rem, 4.4rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   FIX OVERLAY MENU DRAWER (Forzatura con ID)
+   ========================================================= */
+#Details-menu-drawer-container > summary::before,
+details#Details-menu-drawer-container[open] > summary::before {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important; 
+    background: rgba(10, 10, 10, 0.55) !important; /* Colore scuro dell'ombra */
+    z-index: 2 !important;
+    transform: none !important;
+    margin: 0 !important;
+    clip-path: none !important;
+}
+
+/* Evita che l'header diventi un "recinto" per l'ombra quando il menu è aperto */
+.header-wrapper:has(details#Details-menu-drawer-container[open]) {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transform: none !important;
+}
+

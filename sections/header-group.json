@@ -1,0 +1,42 @@
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "upsil-ticker": {
+      "type": "upsil-ticker",
+      "blocks": {
+        "ticker-0": { "type": "item", "settings": { "text": "Spedizione gratuita sopra 49 €" } },
+        "ticker-1": { "type": "item", "settings": { "text": "Promo 3×2 attiva — il meno caro è gratis" } },
+        "ticker-2": { "type": "item", "settings": { "text": "Paga in 3 rate senza interessi" } },
+        "ticker-3": { "type": "item", "settings": { "text": "Reso gratuito entro 30 giorni" } }
+      },
+      "block_order": ["ticker-0", "ticker-1", "ticker-2", "ticker-3"],
+      "settings": {
+        "enabled": true,
+        "bg_color": "#1C1C1E",
+        "text_color": "#F5F0EB"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "logo_position": "middle-left",
+        "menu": "main-menu",
+        "menu_type_desktop": "drawer",
+        "sticky_header_type": "on-scroll-up",
+        "show_line_separator": true,
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "mobile_logo_position": "center",
+        "margin_bottom": 0,
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    }
+  },
+  "order": [
+    "upsil-ticker",
+    "header"
+  ]
+}

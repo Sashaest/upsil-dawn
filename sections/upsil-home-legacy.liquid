@@ -1,0 +1,525 @@
+{%- assign hl_coll = collections['nuovi-arrivi'] -%}
+{%- if hl_coll == blank or hl_coll.products.size == 0 -%}
+  {%- assign hl_coll = collections.all -%}
+{%- endif -%}
+
+{%- assign editorial_coll = section.settings.editorial_collection -%}
+{%- if editorial_coll == blank or editorial_coll.products.size == 0 -%}
+  {%- assign editorial_coll = hl_coll -%}
+{%- endif -%}
+
+<div class="upsil-wrap">
+
+  <!-- ── HERO ──────────────────────────────────────────── -->
+  <div class="upsil-hero"
+    {%- if section.settings.image_mobile or section.settings.image_desktop -%}
+    style="
+      {%- if section.settings.image_mobile -%}--hero-bg-mobile: url('{{ section.settings.image_mobile | image_url: width: 900 }}');{%- endif -%}
+      {%- if section.settings.image_desktop -%}--hero-bg-desktop: url('{{ section.settings.image_desktop | image_url: width: 1800 }}');{%- endif -%}
+    "
+    {%- endif -%}>
+    <div class="upsil-hero-content">
+      <div class="upsil-home-hero__badge u-label">NUOVA COLLEZIONE</div>
+      <h1 class="u-hero-title">SCOLPISCI IL TUO CORPO</h1>
+      <p class="upsil-home-hero__sub u-body-text">Il capo che scolpisce, sostiene e accompagna ogni movimento.</p>
+      <a href="/collections/nuovi-arrivi" class="upsil-home-hero__cta">SCOPRI LA COLLEZIONE</a>
+    </div>
+  </div>
+
+  <!-- ── PROMO 3×2 ──────────────────────────────────────── -->
+  <div class="upsil-pricing-sec">
+    <h2 class="upsil-home-sec-title u-section-title">OFFERTA 3×2</h2>
+    <p class="upsil-home-sec-desc u-body-text">Aggiungi 3 prodotti: il meno caro è in regalo!</p>
+
+    <div class="upsil-tiers-container">
+      <div class="upsil-tier-card">
+        <div class="upsil-tier-header">ACQUISTO SINGOLO</div>
+        <div class="upsil-tier-price">Listino</div>
+        <div class="upsil-tier-unit">Prezzo standard per capo</div>
+      </div>
+      <div class="upsil-tier-card upsil-tier-card--featured">
+        <div class="upsil-tier-badge">PIÙ SCELTO</div>
+        <div class="upsil-tier-header">PROMO 3×2</div>
+        <div class="upsil-tier-save">3×2 ATTIVATA</div>
+        <div class="upsil-tier-price">IL MENO CARO<br>È GRATIS</div>
+        <div class="upsil-tier-unit">In omaggio con l'acquisto di 3 capi</div>
+      </div>
+    </div>
+
+    <a href="#upsil-product-grid" class="upsil-home-cta">SCEGLI I TUOI MODELLI</a>
+    <p class="upsil-mix-match-msg u-body-text">Mix &amp; Match: L'offerta è valida su tutti i prodotti qui sotto!</p>
+  </div>
+
+  <!-- ── SERVICES STRIP ────────────────────────────────── -->
+  <div class="upsil-services-sec">
+    <div class="upsil-serv-grid">
+      <div class="upsil-serv-item">
+        <div class="upsil-serv-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </div>
+        <div class="upsil-serv-info">
+          <h4 class="u-label">SPEDIZIONE EXPRESS GRATUITA</h4>
+          <p class="u-body-text">Inclusa con l'offerta 3×2</p>
+        </div>
+      </div>
+      <div class="upsil-serv-item">
+        <div class="upsil-serv-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        </div>
+        <div class="upsil-serv-info">
+          <h4 class="u-label">ASSISTENZA 24/7</h4>
+          <p class="u-body-text">Siamo raggiungibili via chat, social e WhatsApp</p>
+        </div>
+      </div>
+      <div class="upsil-serv-item">
+        <div class="upsil-serv-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </div>
+        <div class="upsil-serv-info">
+          <h4 class="u-label">QUALITÀ ASSICURATA</h4>
+          <p class="u-body-text">Controllo qualità prima di ogni spedizione</p>
+        </div>
+      </div>
+      <div class="upsil-serv-item">
+        <div class="upsil-serv-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="0"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <div class="upsil-serv-info">
+          <h4 class="u-label">CHECKOUT SICURO</h4>
+          <p class="u-body-text">PayPal · Google Pay · Apple Pay</p>
+        </div>
+      </div>
+      <div class="upsil-serv-item">
+        <div class="upsil-serv-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="0"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="upsil-serv-info">
+          <h4 class="u-label">PAGA IN 3 RATE</h4>
+          <p class="u-body-text">Klarna · PayPal · <strong>Scalapay</strong></p>
+        </div>
+      </div>
+      <div class="upsil-serv-item">
+        <div class="upsil-serv-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <div class="upsil-serv-info">
+          <h4 class="u-label">PAGA ALLA CONSEGNA</h4>
+          <p class="u-body-text">Disponibile su tutti gli ordini in Italia</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PRODUCT GRID ───────────────────────────────────── -->
+  <div id="upsil-product-grid" class="upsil-grid-sec">
+    <div class="upsil-grid-header">
+      <h2 class="upsil-home-sec-title u-section-title">I più desiderati</h2>
+      <p class="upsil-home-sec-desc u-body-text">Scegli i tuoi preferiti per comporre l'offerta.</p>
+    </div>
+    <div class="upsil-grid">
+      {%- for product in hl_coll.products limit: 50 -%}
+        {%- if product.available -%}
+          <div class="upsil-card">
+            <div class="upsil-card-img-wrap">
+              <a href="{{ product.url }}">
+                <img
+                  src="{{ product.featured_image | image_url: width: 400, height: 520, crop: 'center' }}"
+                  class="upsil-card-img"
+                  alt="{{ product.title | escape }}"
+                  loading="lazy"
+                  width="400" height="520">
+              </a>
+              <span class="upsil-card-badge">TRENDING</span>
+            </div>
+            <div class="upsil-card-info">
+              <div class="upsil-card-title">{{ product.title }}</div>
+              <div class="upsil-card-price">
+                <strong>{{ product.price | money }}</strong>
+                {%- if product.compare_at_price > product.price -%}
+                  <s>{{ product.compare_at_price | money }}</s>
+                {%- endif -%}
+              </div>
+              <button type="button" class="upsil-card-btn"
+                data-pid="{{ product.id }}"
+                data-url="{{ product.url }}"
+                onclick="upsilOpenQs(this.dataset.pid, this)">
+                AGGIUNTA RAPIDA
+              </button>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <!-- ── BRAND STORY ────────────────────────────────────── -->
+  <div class="upsil-story-wrapper">
+    <div class="upsil-story-container">
+      <div class="upsil-story-logo">
+        {%- if section.settings.story_image -%}
+          <img src="{{ section.settings.story_image | image_url: width: 600 }}" alt="Upsil" loading="lazy">
+        {%- endif -%}
+      </div>
+      <div class="upsil-story-text">
+        <h3 class="upsil-hl-story-title u-section-title">LO STILE CHE AVVOLGE</h3>
+        <p class="upsil-story-p u-body-text">
+          Nata dall'esigenza di un capo che fosse al tempo stesso funzionale e raffinato — ogni Upsil è progettato per assecondare le forme del corpo, valorizzarle e sostenerle con discrezione.
+        </p>
+        <div class="upsil-hl-story-mission u-body-text">
+          Ogni capo che indossi è pensato per farti sentire al meglio: sicura, a tuo agio, straordinaria.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── WHY US ─────────────────────────────────────────── -->
+  <div class="upsil-why-sec">
+    <h2 class="upsil-home-sec-title u-section-title">PERCHÉ SCEGLIERCI?</h2>
+    <div class="upsil-why-grid">
+      <div class="upsil-why-card">
+        <div class="upsil-why-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <h4 class="u-label">Tecnologia Avanzata</h4>
+        <p class="u-body-text">Cuciture studiate e pannelli sartoriali che modellano la silhouette senza comprimere.</p>
+      </div>
+      <div class="upsil-why-card">
+        <div class="upsil-why-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </div>
+        <h4 class="u-label">Materiali Premium</h4>
+        <p class="u-body-text">90% Nylon · 10% Spandex. Traspirante, morbido, resistente: pensato per durare nel tempo.</p>
+      </div>
+      <div class="upsil-why-card">
+        <div class="upsil-why-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+        </div>
+        <h4 class="u-label">Risultati Immediati</h4>
+        <p class="u-body-text">Effetto scolpente visibile dal primo utilizzo. Stile e sostegno in un solo capo.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── EDITORIAL GRID 2×2 ─────────────────────────────── -->
+  <div class="upsil-extra-sec">
+    <div class="upsil-extra-grid">
+      {%- assign extra_texts = 'COMFORT ASSOLUTO,STILE UNICO,EFFETTO PUSH UP,TESSUTO PREMIUM' | split: ',' -%}
+      {%- assign extra_idx = 0 -%}
+      {%- for product in editorial_coll.products limit: 4 -%}
+        {%- if product.available -%}
+          <a href="{{ product.url }}" class="upsil-extra-item">
+            <img
+              src="{{ product.featured_image | image_url: width: 1000 }}"
+              class="upsil-extra-img"
+              alt="{{ product.title | escape }}"
+              loading="lazy">
+            <div class="upsil-extra-overlay">
+              <div class="upsil-extra-text">{{ extra_texts[extra_idx] }}</div>
+            </div>
+          </a>
+          {%- assign extra_idx = extra_idx | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+</div><!-- /.upsil-wrap -->
+
+<!-- ── QUICKSHOP MODAL ─────────────────────────────────── -->
+<div id="upsilQsModal" class="upsil-qs-modal" role="dialog" aria-modal="true">
+  <div class="upsil-qs-box">
+    <button class="upsil-qs-close" onclick="upsilCloseQs()" aria-label="Chiudi">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="upsil-qs-gallery">
+      <button class="upsil-qs-nav prev" onclick="upsilQsSlide(-1)" aria-label="Indietro">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="upsil-qs-slider" id="upsilQsSlider"></div>
+      <button class="upsil-qs-nav next" onclick="upsilQsSlide(1)" aria-label="Avanti">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+    <div class="upsil-qs-content">
+      <div id="upsilQsTitle" class="upsil-qs-title"></div>
+      <div class="upsil-qs-price-row">
+        <div id="upsilQsPrice" class="upsil-qs-price"></div>
+        <div id="upsilQsCompare" class="upsil-qs-compare-price" style="display:none"></div>
+      </div>
+      <div id="upsilQsOpts"></div>
+      <button id="upsilQsSubmit" class="upsil-qs-add-btn" onclick="upsilQsAddToCart()">AGGIUNGI AL CARRELLO</button>
+      <p id="upsilQsError" class="upsil-qs-error"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var QS_DATA = {};
+
+  {%- for product in hl_coll.products limit: 20 -%}
+  QS_DATA[{{ product.id }}] = {
+    id: {{ product.id }},
+    title: {{ product.title | json }},
+    price: {{ product.price | money | json }},
+    compare: {{ product.compare_at_price | money | json }},
+    has_compare: {% if product.compare_at_price > product.price %}true{% else %}false{% endif %},
+    url: {{ product.url | json }},
+    media: [{% for m in product.media limit: 6 %}{"id":"{{ m.id }}","src":"{{ m | image_url: width: 600 }}"}{% unless forloop.last %},{% endunless %}{% endfor %}],
+    variants: [{% for v in product.variants %}{"id":{{ v.id }},"title":{{ v.title | json }},"available":{% if v.available %}true{% else %}false{% endif %},"options":{{ v.options | json }},"feat_media_id":"{{ v.featured_media.id | default: '' }}","vimg":{% if v.featured_media %}{{ v.featured_media | image_url: width: 100 | json }}{% else %}null{% endif %},"image":{% if v.featured_media %}{{ v.featured_media | image_url: width: 600 | json }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}],
+    options: {{ product.options | json }}
+  };
+  {%- endfor -%}
+
+  var qs = { product: null, selected: {} };
+  var currentProduct = null;
+  var selectedOptions = {};
+
+  window.upsilOpenQs = function (pid, btn) {
+    var data = QS_DATA[parseInt(pid)];
+    if (!data) {
+      window.location.href = btn ? btn.getAttribute('data-url') : '/collections/nuovi-arrivi';
+      return;
+    }
+    qs.product = data; currentProduct = data;
+    qs.selected = {}; selectedOptions = {};
+
+    var slider = document.getElementById('upsilQsSlider');
+    slider.innerHTML = '';
+    var imgs = data.media.length ? data.media : [{ src: data.media[0] || '' }];
+    imgs.forEach(function (m) {
+      var slide = document.createElement('div');
+      slide.className = 'upsil-qs-slide';
+      var img = document.createElement('img');
+      img.src = m.src;
+      img.alt = data.title;
+      slide.appendChild(img);
+      slider.appendChild(slide);
+    });
+    slider.scrollLeft = 0;
+
+    document.getElementById('upsilQsTitle').textContent = data.title;
+    document.getElementById('upsilQsPrice').textContent = data.price;
+    var cmpEl = document.getElementById('upsilQsCompare');
+    if (data.has_compare) { cmpEl.textContent = data.compare; cmpEl.style.display = 'block'; }
+    else { cmpEl.style.display = 'none'; }
+
+    document.getElementById('upsilQsError').style.display = 'none';
+    var submitBtn = document.getElementById('upsilQsSubmit');
+    submitBtn.textContent = 'AGGIUNGI AL CARRELLO';
+    submitBtn.classList.remove('is-added');
+
+    var def = data.variants.find(function (v) { return v.available; }) || data.variants[0];
+    if (def) def.options.forEach(function (v, i) { qs.selected[i] = v; selectedOptions[i] = v; });
+
+    var container = document.getElementById('upsilQsOpts');
+    container.innerHTML = '';
+    if (data.variants.length === 1 && data.variants[0].title === 'Default Title') {
+      document.getElementById('upsilQsModal').classList.add('open');
+      return;
+    }
+    data.options.forEach(function (optName, idx) {
+      var label = document.createElement('span');
+      label.className = 'upsil-qs-option-label';
+      label.innerHTML = optName + ': <span class="upsil-qs-selected-val">' + (qs.selected[idx] || '') + '</span>';
+      container.appendChild(label);
+
+      var row = document.createElement('div');
+      row.className = 'upsil-qs-options';
+      var values = [];
+      data.variants.forEach(function (v) { if (values.indexOf(v.options[idx]) === -1) values.push(v.options[idx]); });
+
+      var isColor = optName.trim().toLowerCase() === 'colore' || optName.trim().toLowerCase() === 'color';
+      values.forEach(function (val) {
+        var btn = document.createElement('div');
+
+        if (isColor) {
+          var colorVariant = null;
+          for (var vi = 0; vi < data.variants.length; vi++) {
+            if (data.variants[vi].options[idx] === val) { colorVariant = data.variants[vi]; break; }
+          }
+          var swatchSrc = null;
+          if (colorVariant) {
+            if (colorVariant.vimg) {
+              swatchSrc = colorVariant.vimg;
+            } else if (colorVariant.feat_media_id) {
+              for (var mi = 0; mi < data.media.length; mi++) {
+                if (data.media[mi].id === colorVariant.feat_media_id) { swatchSrc = data.media[mi].src; break; }
+              }
+            }
+          }
+          if (!swatchSrc && data.media.length) swatchSrc = data.media[0].src;
+
+          btn.className = 'upsil-qs-color' + (val === qs.selected[idx] ? ' selected' : '');
+          if (swatchSrc) btn.style.backgroundImage = 'url(' + swatchSrc + ')';
+          btn.setAttribute('title', val);
+          btn.setAttribute('aria-label', val);
+        } else {
+          btn.className = 'upsil-qs-opt-btn' + (val === qs.selected[idx] ? ' selected' : '');
+          btn.textContent = val;
+        }
+
+        btn.onclick = function () {
+          row.querySelectorAll('.upsil-qs-opt-btn, .upsil-qs-color').forEach(function (b) { b.classList.remove('selected'); });
+          btn.classList.add('selected');
+          qs.selected[idx] = val; selectedOptions[idx] = val;
+          label.querySelector('.upsil-qs-selected-val').textContent = val;
+          document.getElementById('upsilQsError').style.display = 'none';
+          upsilUpdateQsImage();
+        };
+        row.appendChild(btn);
+      });
+      container.appendChild(row);
+    });
+
+    document.getElementById('upsilQsModal').classList.add('open');
+    upsilUpdateQsImage();
+  };
+
+  function upsilUpdateQsImage() {
+    if (!currentProduct) return;
+    var colorIndex = currentProduct.options.findIndex(function(opt) {
+      return opt.toLowerCase().includes('color') || opt.toLowerCase().includes('colore');
+    });
+    var targetMediaId = null;
+    var targetImgUrl = null;
+
+    if (colorIndex !== -1 && selectedOptions[colorIndex]) {
+      var selectedColor = selectedOptions[colorIndex];
+      var colorVariant = currentProduct.variants.find(function(v) {
+        return v.options[colorIndex] === selectedColor;
+      });
+      if (colorVariant && colorVariant.feat_media_id && colorVariant.feat_media_id !== 'null') {
+        targetMediaId = colorVariant.feat_media_id;
+        targetImgUrl = colorVariant.image;
+      }
+    }
+
+    if (!targetMediaId) {
+      var matched = currentProduct.variants.find(function(v) {
+        return v.options.every(function(val, idx) { return val === selectedOptions[idx]; });
+      });
+      if (matched && matched.feat_media_id && matched.feat_media_id !== 'null') {
+        targetMediaId = matched.feat_media_id;
+        targetImgUrl = matched.image;
+      }
+    }
+
+    if (targetMediaId || targetImgUrl) {
+      var slider = document.getElementById('upsilQsSlider');
+      var idx = currentProduct.media.findIndex(function(m) { return m.id == targetMediaId; });
+
+      if (idx !== -1 && slider.offsetWidth > 0) {
+        slider.scrollTo({ left: slider.offsetWidth * idx, behavior: 'smooth' });
+      } else if (targetImgUrl && slider.children.length > 0) {
+        var firstImg = slider.children[0].querySelector('img');
+        if (firstImg) firstImg.src = targetImgUrl;
+        slider.scrollTo({ left: 0, behavior: 'smooth' });
+      }
+    }
+  }
+
+  window.upsilCloseQs = function () {
+    document.getElementById('upsilQsModal').classList.remove('open');
+  };
+
+  window.upsilQsSlide = function (dir) {
+    var s = document.getElementById('upsilQsSlider');
+    s.scrollBy({ left: s.offsetWidth * dir, behavior: 'smooth' });
+  };
+
+  window.upsilQsAddToCart = function () {
+    if (!qs.product) return;
+    var btn = document.getElementById('upsilQsSubmit');
+    var errEl = document.getElementById('upsilQsError');
+    var variantId = null;
+
+    if (qs.product.variants.length === 1 && qs.product.variants[0].title === 'Default Title') {
+      variantId = qs.product.variants[0].id;
+    } else {
+      if (Object.keys(qs.selected).length < qs.product.options.length) {
+        errEl.textContent = 'Seleziona tutte le opzioni';
+        errEl.style.display = 'block';
+        return;
+      }
+      var match = qs.product.variants.find(function (v) {
+        return v.options.every(function (val, i) { return val === qs.selected[i]; });
+      });
+      if (!match) { errEl.textContent = 'Combinazione non disponibile'; errEl.style.display = 'block'; return; }
+      if (!match.available) { errEl.textContent = 'Esaurito'; errEl.style.display = 'block'; return; }
+      variantId = match.id;
+    }
+
+    btn.textContent = 'AGGIUNGO...';
+    btn.disabled = true;
+
+    fetch('/cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+      body: JSON.stringify({ id: variantId, quantity: 1 })
+    })
+      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function () {
+        btn.textContent = 'AGGIUNTO';
+        btn.classList.add('is-added');
+        if (typeof window.upsilSyncCart === 'function') window.upsilSyncCart();
+        customElements.whenDefined('cart-drawer').then(function () {
+          var drawer = document.querySelector('cart-drawer');
+          if (drawer && typeof drawer.open === 'function') drawer.open();
+        });
+        document.dispatchEvent(new CustomEvent('cart:update', { bubbles: true }));
+        setTimeout(function () {
+          window.upsilCloseQs();
+          btn.textContent = 'AGGIUNGI AL CARRELLO';
+          btn.classList.remove('is-added');
+          btn.disabled = false;
+        }, 1400);
+      })
+      .catch(function () {
+        btn.textContent = 'ERRORE — Riprova';
+        btn.disabled = false;
+        setTimeout(function () {
+          btn.textContent = 'AGGIUNGI AL CARRELLO';
+          btn.classList.remove('is-added');
+        }, 2000);
+      });
+  };
+
+  document.getElementById('upsilQsModal').addEventListener('click', function (e) {
+    if (e.target === this) window.upsilCloseQs();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') window.upsilCloseQs();
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Upsil Home",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Hero — Immagine Desktop (≥768px)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Hero — Immagine Mobile (<768px)"
+    },
+    {
+      "type": "image_picker",
+      "id": "story_image",
+      "label": "Immagine Brand Story"
+    },
+    {
+      "type": "collection",
+      "id": "editorial_collection",
+      "label": "Collezione Griglia Editoriale"
+    }
+  ]
+}
+{% endschema %}

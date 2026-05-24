@@ -1,0 +1,214 @@
+{%- if section.settings.mode != 'disabled' -%}
+
+<div id="upsilPopup"
+     class="upsil-popup{% if section.settings.popup_image %} upsil-popup--has-image{% endif %}"
+     role="dialog"
+     aria-modal="true"
+     aria-label="{{ section.settings.popup_title | escape }}"
+     hidden>
+  <div class="upsil-popup__backdrop"></div>
+  <div class="upsil-popup__box">
+    <button type="button" class="upsil-popup__close" aria-label="Chiudi">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    {%- if section.settings.popup_image -%}
+      <div class="upsil-popup__img-col">
+        <img src="{{ section.settings.popup_image | image_url: width: 600 }}"
+             alt="{{ section.settings.popup_image.alt | escape }}"
+             loading="eager">
+      </div>
+    {%- endif -%}
+    <div class="upsil-popup__content">
+      {%- if section.settings.popup_eyebrow != blank -%}
+        <span class="upsil-popup__eyebrow u-label">{{ section.settings.popup_eyebrow }}</span>
+      {%- endif -%}
+      {%- if section.settings.popup_title != blank -%}
+        <h2 class="upsil-popup__title u-section-title">{{ section.settings.popup_title }}</h2>
+      {%- endif -%}
+      {%- if section.settings.popup_text != blank -%}
+        <p class="upsil-popup__text u-body-text">{{ section.settings.popup_text }}</p>
+      {%- endif -%}
+      {%- if section.settings.show_form -%}
+        {% form 'customer', class: 'upsil-popup__form' %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          {%- if form.posted_successfully? -%}
+            <p class="upsil-popup__success u-body-text">{{ section.settings.success_text }}</p>
+          {%- else -%}
+            <div class="upsil-popup__input-row">
+              <input type="email"
+                     name="contact[email]"
+                     class="upsil-popup__input u-label"
+                     placeholder="{{ section.settings.input_placeholder }}"
+                     autocomplete="email"
+                     required>
+              <button type="submit" class="upsil-popup__submit u-label">
+                {{ section.settings.button_text }}
+              </button>
+            </div>
+          {%- endif -%}
+        {% endform %}
+      {%- endif -%}
+      <button type="button" class="upsil-popup__skip u-label">{{ section.settings.skip_text }}</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var COOKIE = 'upsil_popup_v1';
+  var el = document.getElementById('upsilPopup');
+  if (!el) return;
+
+  var mode    = {{ section.settings.mode | json }};
+  var delay   = {{ section.settings.popup_seconds }} * 1000;
+  var days    = {{ section.settings.popup_days }};
+  var inEditor = !!(window.Shopify && window.Shopify.designMode);
+
+  function getCookie(n) {
+    var m = document.cookie.match('(^|;)\\s*' + n + '\\s*=\\s*([^;]+)');
+    return m ? m.pop() : null;
+  }
+  function setCookie(n, v, d) {
+    var e = new Date();
+    e.setDate(e.getDate() + d);
+    document.cookie = n + '=' + v + '; expires=' + e.toUTCString() + '; path=/; SameSite=Lax';
+  }
+
+  function open() {
+    el.removeAttribute('hidden');
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { el.classList.add('upsil-popup--open'); });
+    });
+  }
+  function close(persist) {
+    el.classList.remove('upsil-popup--open');
+    document.body.style.overflow = '';
+    setTimeout(function () { el.setAttribute('hidden', ''); }, 380);
+    if (persist && mode !== 'testing') setCookie(COOKIE, '1', days);
+  }
+
+  if (mode === 'testing' || !getCookie(COOKIE)) {
+    setTimeout(open, inEditor ? 400 : delay);
+  }
+
+  el.querySelector('.upsil-popup__close').addEventListener('click', function () { close(true); });
+  el.querySelector('.upsil-popup__skip').addEventListener('click', function () { close(true); });
+  el.querySelector('.upsil-popup__backdrop').addEventListener('click', function () { close(true); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && el.classList.contains('upsil-popup--open')) close(true);
+  });
+
+  var successEl = el.querySelector('.upsil-popup__success');
+  if (successEl) {
+    setCookie(COOKIE, '1', days);
+    setTimeout(function () { close(false); }, 2500);
+  }
+})();
+</script>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Upsil Popup",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "select",
+      "id": "mode",
+      "label": "Modalità",
+      "default": "enabled",
+      "options": [
+        { "value": "enabled",  "label": "Abilitato" },
+        { "value": "testing",  "label": "Test — sempre visibile" },
+        { "value": "disabled", "label": "Disabilitato" }
+      ],
+      "info": "In modalità Test il popup appare ad ogni visita, ignorando il cookie."
+    },
+    {
+      "type": "range",
+      "id": "popup_seconds",
+      "label": "Ritardo apertura",
+      "default": 5,
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "s",
+      "info": "Nell'editor visivo il ritardo è ridotto a 0.4s per praticità."
+    },
+    {
+      "type": "range",
+      "id": "popup_days",
+      "label": "Frequenza — non mostrare per",
+      "default": 30,
+      "min": 1,
+      "max": 90,
+      "step": 1,
+      "unit": "gg"
+    },
+    {
+      "type": "header",
+      "content": "Contenuto"
+    },
+    {
+      "type": "image_picker",
+      "id": "popup_image",
+      "label": "Immagine laterale (opzionale)",
+      "info": "Se presente, il popup diventa a 2 colonne su desktop."
+    },
+    {
+      "type": "text",
+      "id": "popup_eyebrow",
+      "label": "Testo piccolo sopra titolo",
+      "default": "OFFERTA ESCLUSIVA"
+    },
+    {
+      "type": "text",
+      "id": "popup_title",
+      "label": "Titolo",
+      "default": "Benvenuta nel mondo Upsil"
+    },
+    {
+      "type": "text",
+      "id": "popup_text",
+      "label": "Sottotitolo",
+      "default": "Iscriviti e ricevi il 10% di sconto sul tuo primo ordine."
+    },
+    {
+      "type": "header",
+      "content": "Form Newsletter"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_form",
+      "label": "Mostra form email",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "input_placeholder",
+      "label": "Placeholder email",
+      "default": "La tua email"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Testo bottone",
+      "default": "ISCRIVITI"
+    },
+    {
+      "type": "text",
+      "id": "success_text",
+      "label": "Messaggio di conferma",
+      "default": "Grazie. Il tuo codice sconto è in arrivo."
+    },
+    {
+      "type": "text",
+      "id": "skip_text",
+      "label": "Testo link chiusura",
+      "default": "No grazie, voglio pagare il prezzo pieno"
+    }
+  ]
+}
+{% endschema %}

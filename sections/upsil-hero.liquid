@@ -1,0 +1,69 @@
+<div class="upsil-hero"{% if section.settings.image != blank %} style="background-image: url('{{ section.settings.image | image_url: width: 2000 }}');"{% endif %}>
+  <div class="upsil-hero-content">
+    <div class="upsil-hero-badge u-label">
+      {{ section.settings.badge_text | default: "NUOVA COLLEZIONE" }}
+    </div>
+    <h1 class="upsil-hero-title u-hero-title">
+      {{ section.settings.title | default: "SCOLPISCI<br>IL TUO CORPO" }}
+    </h1>
+    <p class="upsil-hero-sub u-body-text">
+      {{ section.settings.sub_text | default: "Il capo che scolpisce, sostiene e accompagna ogni movimento." }}
+    </p>
+    <a href="{{ section.settings.button_link | default: '/collections/nuovi-arrivi' }}" class="upsil-btn-hero u-label">
+      {{ section.settings.button_text | default: "SCOPRI LA COLLEZIONE" }}
+    </a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Upsil Hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Immagine di Sfondo"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Etichetta eyebrow",
+      "default": "NUOVA COLLEZIONE"
+    },
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Titolo Principale (H1)",
+      "default": "SCOLPISCI IL TUO CORPO"
+    },
+    {
+      "type": "textarea",
+      "id": "sub_text",
+      "label": "Sottotitolo",
+      "default": "Il capo che scolpisce, sostiene e accompagna ogni movimento."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Testo CTA",
+      "default": "SCOPRI LA COLLEZIONE"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Link CTA"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Upsil Hero",
+      "settings": {
+        "badge_text": "NUOVA COLLEZIONE",
+        "title": "SCOLPISCI IL TUO CORPO",
+        "sub_text": "Il capo che scolpisce, sostiene e accompagna ogni movimento.",
+        "button_text": "SCOPRI LA COLLEZIONE"
+      }
+    }
+  ]
+}
+{% endschema %}

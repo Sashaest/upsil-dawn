@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "upsil_home_legacy": {
+      "type": "upsil-home-legacy",
+      "settings": {}
+    },
+    "upsil_newsletter": {
+      "type": "upsil-newsletter",
+      "settings": {
+        "eyebrow":           "RESTA AGGIORNATA",
+        "title":             "Entra nel mondo Upsil.",
+        "sub_text":          "Offerte esclusive, nuovi arrivi e consigli di stile. Zero spam.",
+        "input_placeholder": "La tua email",
+        "button_text":       "ISCRIVITI",
+        "success_text":      "Grazie! Sei nella lista.",
+        "privacy_note":      "Iscrivendoti accetti la nostra Privacy Policy. Puoi cancellarti in qualsiasi momento."
+      }
+    }
+  },
+  "order": ["upsil_home_legacy", "upsil_newsletter"]
+}

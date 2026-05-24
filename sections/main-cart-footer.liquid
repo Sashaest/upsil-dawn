@@ -1,0 +1,99 @@
+{{ 'component-cart.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="upsil-cart-footer{% if cart == empty %} is-empty{% endif %}"
+  id="main-cart-footer"
+  data-id="{{ section.id }}"
+>
+  {%- if cart != empty -%}
+    <div class="page-width">
+      <div class="upsil-cart-footer__inner">
+
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+
+            {%- when 'subtotal' -%}
+              <div class="upsil-cart-totals" {{ block.shopify_attributes }}>
+                {%- if cart.cart_level_discount_applications.size > 0 -%}
+                  <ul class="upsil-cart-discounts list-unstyled" role="list">
+                    {%- for discount in cart.cart_level_discount_applications -%}
+                      <li class="upsil-cart-discount">
+                        {{ discount.title | escape }}
+                        <span>&minus;{{ discount.total_allocated_amount | money }}</span>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+
+                <div class="upsil-cart-total-row">
+                  <span class="upsil-cart-total-label">Totale stimato</span>
+                  <span class="upsil-cart-total-price">{{ cart.total_price | money_with_currency }}</span>
+                </div>
+
+                <p class="upsil-cart-tax-note">
+                  {%- if cart.taxes_included -%}
+                    IVA inclusa &mdash; spedizione calcolata al checkout.
+                  {%- else -%}
+                    IVA e spedizione calcolate al checkout.
+                  {%- endif -%}
+                </p>
+              </div>
+
+            {%- when 'buttons' -%}
+              <div class="upsil-cart-ctas" {{ block.shopify_attributes }}>
+                <a href="{{ routes.cart_url }}/checkout" class="upsil-cart-checkout-btn">
+                  Procedi al Checkout
+                </a>
+
+                {%- if cart.item_count >= 3 -%}
+                  <p class="upsil-cart-promo-active u-body-text">
+                    Promo 3&times;2 attivata &mdash; il prodotto meno caro &egrave; gratis.
+                  </p>
+                {%- else -%}
+                  {%- assign missing_items = 3 | minus: cart.item_count -%}
+                  <p class="upsil-cart-promo-hint u-label">
+                    Aggiungi {{ missing_items }} prodotto{%- if missing_items > 1 -%}i{%- endif -%}
+                    per la spedizione express gratuita.
+                  </p>
+                {%- endif -%}
+              </div>
+
+          {%- endcase -%}
+        {%- endfor -%}
+
+        <div id="cart-errors" role="alert"></div>
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-cart-footer.name",
+  "class": "cart__footer-wrapper",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "subtotal",
+      "name": "t:sections.main-cart-footer.blocks.subtotal.name",
+      "limit": 1
+    },
+    {
+      "type": "buttons",
+      "name": "t:sections.main-cart-footer.blocks.buttons.name",
+      "limit": 1
+    },
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,74 @@
+<section class="upsil-editorial-section">
+  <div class="upsil-editorial-grid">
+    {%- for block in section.blocks -%}
+      <div class="upsil-editorial-item"
+           style="--overlay-opacity: {{ section.settings.overlay_opacity | times: 0.01 }};"
+           {{ block.shopify_attributes }}>
+
+        {%- if block.settings.image != blank -%}
+          {{
+            block.settings.image
+            | image_url: width: 900
+            | image_tag:
+              loading: 'lazy',
+              class: 'upsil-editorial-image',
+              sizes: '(max-width: 768px) 100vw, 50vw'
+          }}
+        {%- else -%}
+          <div class="upsil-editorial-placeholder-bg"></div>
+        {%- endif -%}
+
+        {%- if block.settings.overlay_text != blank -%}
+          <div class="upsil-editorial-overlay">
+            <p class="upsil-editorial-text">{{ block.settings.overlay_text }}</p>
+          </div>
+        {%- endif -%}
+
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Upsil Editorial Grid",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Intensità overlay",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "default": 15,
+      "unit": "%"
+    }
+  ],
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Immagine",
+      "settings": [
+        { "type": "image_picker", "id": "image",        "label": "Immagine" },
+        { "type": "text",         "id": "overlay_text", "label": "Testo overlay", "default": "Comfort Assoluto" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Upsil Editorial Grid",
+      "settings": { "overlay_opacity": 15 },
+      "blocks": [
+        { "type": "image", "settings": { "overlay_text": "Comfort Assoluto" } },
+        { "type": "image", "settings": { "overlay_text": "Stile Unico" } },
+        { "type": "image", "settings": { "overlay_text": "Effetto Push-Up" } },
+        { "type": "image", "settings": { "overlay_text": "Tessuto Premium" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,138 @@
+{%- if section.settings.enabled -%}
+
+{%- assign sep = section.settings.separator -%}
+
+<div class="upsil-ticker u-label"
+     role="marquee"
+     aria-live="off"
+     aria-label="Annunci"
+     style="--ticker-bg: {{ section.settings.bg_color }}; --ticker-color: {{ section.settings.text_color }}; --ticker-height: {{ section.settings.bar_height }}px; --ticker-gap: {{ section.settings.item_gap }}px; --ticker-speed: {{ section.settings.speed }}s;">
+  <div class="upsil-ticker__track">
+    {%- for _i in (1..2) -%}
+      {%- for block in section.blocks -%}
+        {%- if block.settings.text != blank -%}
+          {%- if block.settings.link != blank -%}
+            <a href="{{ block.settings.link }}" class="upsil-ticker__item" {{ block.shopify_attributes }}>
+              {{ block.settings.text }}
+            </a>
+          {%- else -%}
+            <span class="upsil-ticker__item" {{ block.shopify_attributes }}>
+              {{ block.settings.text }}
+            </span>
+          {%- endif -%}
+          <span class="upsil-ticker__sep" aria-hidden="true">{{ sep }}</span>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+<script>
+(function () {
+  var ticker = document.querySelector('.upsil-ticker');
+  if (!ticker) return;
+  var section = ticker.parentElement;
+  while (section && !section.id.includes('shopify-section')) {
+    section = section.parentElement;
+  }
+  if (section) {
+    section.style.cssText += 'position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;z-index:210!important;';
+  }
+})();
+</script>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Upsil Ticker",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Abilita ticker",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Velocità scorrimento",
+      "default": 30,
+      "min": 10,
+      "max": 90,
+      "step": 5,
+      "unit": "s",
+      "info": "Valori più bassi = più veloce."
+    },
+    {
+      "type": "range",
+      "id": "bar_height",
+      "label": "Altezza barra",
+      "default": 38,
+      "min": 28,
+      "max": 60,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "item_gap",
+      "label": "Spaziatura tra voci",
+      "default": 40,
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px"
+    },
+    {
+      "type": "text",
+      "id": "separator",
+      "label": "Separatore tra voci",
+      "default": "·"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Sfondo",
+      "default": "#1C1C1E"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Colore testo",
+      "default": "#F5F0EB"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Voce ticker",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Testo",
+          "default": "Spedizione gratuita su tutti gli ordini"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link (opzionale)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Upsil Ticker",
+      "blocks": [
+        { "type": "item", "settings": { "text": "Spedizione gratuita sopra 49 €" } },
+        { "type": "item", "settings": { "text": "Promo 3×2 attiva — il meno caro è gratis" } },
+        { "type": "item", "settings": { "text": "Paga in 3 rate senza interessi" } },
+        { "type": "item", "settings": { "text": "Reso gratuito entro 30 giorni" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

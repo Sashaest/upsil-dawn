@@ -1,0 +1,94 @@
+<section class="upsil-services-section">
+  <div class="upsil-services-inner">
+    {%- for block in section.blocks -%}
+      <div class="upsil-service-item" {{ block.shopify_attributes }}>
+        <div class="upsil-service-icon">
+          {%- case block.settings.icon -%}
+            {%- when 'shipping' -%}
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="19" x2="12" y2="5"/>
+                <polyline points="5 12 12 5 19 12"/>
+              </svg>
+            {%- when 'quality' -%}
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+            {%- when 'secure' -%}
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            {%- when 'installments' -%}
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                <line x1="1" y1="10" x2="23" y2="10"/>
+              </svg>
+            {%- when 'cod' -%}
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            {%- when 'returns' -%}
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="1 4 1 10 7 10"/>
+                <path d="M3.51 15a9 9 0 1 0 .49-4.84"/>
+              </svg>
+          {%- endcase -%}
+        </div>
+        <div class="upsil-service-text">
+          <p class="upsil-service-title">{{ block.settings.title }}</p>
+          {%- if block.settings.description != blank -%}
+            <p class="upsil-service-desc">{{ block.settings.description }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Upsil Services Strip",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "service",
+      "name": "Servizio",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icona",
+          "options": [
+            { "value": "shipping",     "label": "Freccia su — Spedizione" },
+            { "value": "quality",      "label": "Checkmark — Qualità" },
+            { "value": "secure",       "label": "Lucchetto — Pagamento sicuro" },
+            { "value": "installments", "label": "Carta — Rate" },
+            { "value": "cod",          "label": "Pin — Consegna" },
+            { "value": "returns",      "label": "Freccia circolare — Resi" }
+          ],
+          "default": "shipping"
+        },
+        { "type": "text", "id": "title",       "label": "Titolo",       "default": "Spedizione Express" },
+        { "type": "text", "id": "description", "label": "Descrizione",  "default": "Gratuita con la promo 3×2" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Upsil Services Strip",
+      "blocks": [
+        { "type": "service", "settings": { "icon": "shipping",     "title": "Spedizione Express",  "description": "Gratuita con la promo 3×2" } },
+        { "type": "service", "settings": { "icon": "quality",      "title": "Qualità Certificata", "description": "Tessuto 90% Nylon 10% Spandex" } },
+        { "type": "service", "settings": { "icon": "secure",       "title": "Pagamento Sicuro",    "description": "PayPal, Apple Pay, Klarna" } },
+        { "type": "service", "settings": { "icon": "installments", "title": "Paga in 3 Rate",      "description": "Con Scalapay, senza interessi" } },
+        { "type": "service", "settings": { "icon": "cod",          "title": "Paga alla Consegna",  "description": "Disponibile in Italia" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

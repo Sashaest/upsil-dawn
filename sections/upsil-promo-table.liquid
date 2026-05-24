@@ -1,0 +1,96 @@
+<section class="upsil-pt-section">
+
+  {%- if section.settings.section_title != blank -%}
+    <h2 class="upsil-pt-section-title u-section-title">{{ section.settings.section_title }}</h2>
+  {%- endif -%}
+  {%- if section.settings.section_desc != blank -%}
+    <p class="upsil-pt-section-desc u-body-text">{{ section.settings.section_desc }}</p>
+  {%- endif -%}
+
+  <div class="upsil-pt-inner">
+
+    <!-- Card 1: Acquisto Singolo -->
+    <div class="upsil-pt-card">
+      {%- if section.settings.card1_overline != blank -%}
+        <p class="upsil-pt-overline u-label">{{ section.settings.card1_overline }}</p>
+      {%- endif -%}
+      <h3 class="upsil-pt-title u-section-title">{{ section.settings.card1_title }}</h3>
+      <hr class="upsil-pt-hr">
+      <p class="upsil-pt-subtitle u-body-text">{{ section.settings.card1_subtitle }}</p>
+    </div>
+
+    <!-- Card 2: Promo 3×2 (featured) -->
+    <div class="upsil-pt-card upsil-pt-card--featured">
+      {%- if section.settings.card2_top_badge != blank -%}
+        <span class="upsil-pt-featured-badge u-label">{{ section.settings.card2_top_badge }}</span>
+      {%- endif -%}
+      {%- if section.settings.card2_overline != blank -%}
+        <p class="upsil-pt-overline u-label">{{ section.settings.card2_overline }}</p>
+      {%- endif -%}
+      {%- if section.settings.card2_activated != blank -%}
+        <span class="upsil-pt-activated-badge u-label">{{ section.settings.card2_activated }}</span>
+      {%- endif -%}
+      <h3 class="upsil-pt-title u-section-title">{{ section.settings.card2_title }}</h3>
+      <hr class="upsil-pt-hr">
+      <p class="upsil-pt-subtitle u-body-text">{{ section.settings.card2_subtitle }}</p>
+    </div>
+
+  </div>
+
+  {%- if section.settings.cta_text != blank -%}
+    <div class="upsil-pt-cta-wrap">
+      <a href="{{ section.settings.cta_link | default: '/collections/nuovi-arrivi' }}"
+         class="upsil-pt-cta">
+        {{- section.settings.cta_text -}}
+      </a>
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.mix_match != blank -%}
+    <p class="upsil-pt-mix-match u-body-text">{{ section.settings.mix_match }}</p>
+  {%- endif -%}
+
+</section>
+
+{% schema %}
+{
+  "name": "Upsil Promo Table",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text",     "id": "section_title",    "label": "Titolo sezione",            "default": "OFFERTA 3×2" },
+    { "type": "text",     "id": "section_desc",     "label": "Descrizione sezione",       "default": "Scegli il tuo bundle e risparmia subito" },
+    { "type": "text",     "id": "card1_overline",   "label": "Card 1 — Overline",         "default": "ACQUISTO SINGOLO" },
+    { "type": "text",     "id": "card1_title",       "label": "Card 1 — Titolo",           "default": "Listino" },
+    { "type": "textarea", "id": "card1_subtitle",    "label": "Card 1 — Sottotitolo",      "default": "Prezzo standard per capo" },
+    { "type": "text",     "id": "card2_top_badge",   "label": "Card 2 — Badge superiore",  "default": "PIÙ SCELTO" },
+    { "type": "text",     "id": "card2_overline",    "label": "Card 2 — Overline",         "default": "PROMO 3×2" },
+    { "type": "text",     "id": "card2_activated",   "label": "Card 2 — Micro-badge",      "default": "3×2 ACTIVATED" },
+    { "type": "text",     "id": "card2_title",       "label": "Card 2 — Titolo",           "default": "IL MENO CARO È GRATIS" },
+    { "type": "textarea", "id": "card2_subtitle",    "label": "Card 2 — Sottotitolo",      "default": "In omaggio con l'acquisto di 3 capi" },
+    { "type": "text",     "id": "cta_text",          "label": "Testo CTA",                 "default": "SCEGLI I TUOI MODELLI" },
+    { "type": "url",      "id": "cta_link",          "label": "Link CTA" },
+    { "type": "text",     "id": "mix_match",         "label": "Nota mix & match",          "default": "* Puoi mescolare i modelli liberamente" }
+  ],
+  "presets": [
+    {
+      "name": "Upsil Promo Table",
+      "settings": {
+        "section_title":   "OFFERTA 3×2",
+        "section_desc":    "Scegli il tuo bundle e risparmia subito",
+        "card1_overline":  "ACQUISTO SINGOLO",
+        "card1_title":     "Listino",
+        "card1_subtitle":  "Prezzo standard per capo",
+        "card2_top_badge": "PIÙ SCELTO",
+        "card2_overline":  "PROMO 3×2",
+        "card2_activated": "3×2 ACTIVATED",
+        "card2_title":     "IL MENO CARO È GRATIS",
+        "card2_subtitle":  "In omaggio con l'acquisto di 3 capi",
+        "cta_text":        "SCEGLI I TUOI MODELLI",
+        "mix_match":       "* Puoi mescolare i modelli liberamente"
+      }
+    }
+  ]
+}
+{% endschema %}

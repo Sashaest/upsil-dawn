@@ -1,0 +1,92 @@
+<section class="upsil-newsletter-section">
+  <div class="upsil-newsletter-grid">
+
+    <div class="upsil-newsletter-inner">
+
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="upsil-newsletter-eyebrow u-label">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.title != blank -%}
+        <h2 class="upsil-newsletter-title u-section-title">{{ section.settings.title }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.sub_text != blank -%}
+        <p class="upsil-newsletter-sub u-body-text">{{ section.settings.sub_text }}</p>
+      {%- endif -%}
+
+      {% form 'customer', class: 'upsil-newsletter-form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+
+        {%- if form.posted_successfully? -%}
+          <p class="upsil-newsletter-success u-body-text">
+            {%- if section.settings.success_text != blank -%}
+              {{ section.settings.success_text }}
+            {%- else -%}
+              Grazie! Sei nella lista.
+            {%- endif -%}
+          </p>
+        {%- else -%}
+          <div class="upsil-newsletter-field">
+            <input
+              type="email"
+              name="contact[email]"
+              class="upsil-newsletter-input"
+              placeholder="{{ section.settings.input_placeholder | default: 'La tua email' }}"
+              aria-label="{{ section.settings.input_placeholder | default: 'La tua email' }}"
+              autocomplete="email"
+              required
+            >
+            <button type="submit" class="upsil-newsletter-btn">
+              {{ section.settings.button_text | default: 'ISCRIVITI' }}
+            </button>
+          </div>
+
+          {%- if form.errors -%}
+            <p class="upsil-newsletter-error">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+          {%- endif -%}
+        {%- endif -%}
+      {% endform %}
+
+      {%- if section.settings.privacy_note != blank -%}
+        <p class="upsil-newsletter-privacy u-label">{{ section.settings.privacy_note }}</p>
+      {%- endif -%}
+
+    </div>
+
+    <div class="upsil-newsletter-aside" aria-hidden="true"></div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Upsil Newsletter",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text",     "id": "eyebrow",           "label": "Label eyebrow",        "default": "RESTA AGGIORNATA" },
+    { "type": "text",     "id": "title",              "label": "Titolo",               "default": "Entra nel mondo Upsil." },
+    { "type": "text",     "id": "sub_text",           "label": "Sottotitolo",          "default": "Offerte esclusive, nuovi arrivi e consigli di stile. Zero spam." },
+    { "type": "text",     "id": "input_placeholder",  "label": "Placeholder input",    "default": "La tua email" },
+    { "type": "text",     "id": "button_text",        "label": "Testo bottone",        "default": "ISCRIVITI" },
+    { "type": "text",     "id": "success_text",       "label": "Messaggio di conferma","default": "Grazie! Sei nella lista." },
+    { "type": "text",     "id": "privacy_note",       "label": "Nota privacy",         "default": "Iscrivendoti accetti la nostra Privacy Policy. Puoi cancellarti in qualsiasi momento." }
+  ],
+  "presets": [
+    {
+      "name": "Upsil Newsletter",
+      "settings": {
+        "eyebrow":          "RESTA AGGIORNATA",
+        "title":            "Entra nel mondo Upsil.",
+        "sub_text":         "Offerte esclusive, nuovi arrivi e consigli di stile. Zero spam.",
+        "input_placeholder":"La tua email",
+        "button_text":      "ISCRIVITI",
+        "success_text":     "Grazie! Sei nella lista.",
+        "privacy_note":     "Iscrivendoti accetti la nostra Privacy Policy. Puoi cancellarti in qualsiasi momento."
+      }
+    }
+  ]
+}
+{% endschema %}
