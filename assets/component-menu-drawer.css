@@ -169,11 +169,14 @@ details[open].menu-opening > .menu-drawer__submenu {
   width: 15px;
 }
 
+/* AI-MOD: 2026-05-26 15:51:24 - Fix sottomenu copre utility links */
 .menu-drawer__utility-links {
   padding: 0;
   background-color: rgba(var(--color-foreground), 0.03);
   position: relative;
+  z-index: 3;
 }
+/* Fine modifica */
 
 .header--has-social .menu-drawer__utility-links {
   padding: 2rem 3rem;
