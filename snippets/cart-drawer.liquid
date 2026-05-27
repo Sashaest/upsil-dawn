@@ -30,6 +30,7 @@
       {%- if cart == empty -%}
         <div class="drawer__inner-empty">
           <div class="cart-drawer__warnings center{% if settings.cart_drawer_collection != blank %} cart-drawer__warnings--has-collection{% endif %}">
+            {% comment %} AI-MOD: 2026-05-26 19:38:56 - Centered empty cart layout {% endcomment %}
             <div class="cart-drawer__empty-content">
               <h2 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h2>
               <button
@@ -494,6 +495,8 @@
         <div id="upsil-cross-sell-grid" class="upsil-cross-sell-grid"></div>
       </div>
 
+      {% comment %} AI-MOD: 2026-05-26 19:15:04 - Spacing, typography and visibility fix for Luxury Minimal design {% endcomment %}
+      {%- if cart != empty -%}
       <div class="drawer__footer">
         {%- if settings.show_cart_note -%}
           <details id="Details-CartDrawer">
@@ -596,6 +599,7 @@
           </button>
         </div>
       </div>
+      {%- endif -%}
     </div>
   </div>
 

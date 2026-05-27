@@ -60,6 +60,18 @@ cart-drawer:not(.is-empty) .cart-drawer__collection {
   display: none;
 }
 
+/* AI-MOD: 2026-05-26 19:15:04 - Spacing, typography and visibility fix for Luxury Minimal design */
+.cart__login-title {
+  margin-top: 2.5rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.8;
+}
+
+.cart__login-paragraph {
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
 .cart-drawer__warnings--has-collection .cart__login-title {
   margin-top: 2.5rem;
 }
@@ -115,7 +127,18 @@ cart-drawer:not(.is-empty) .cart-drawer__collection {
   padding: 1.5rem 0;
 }
 
-cart-drawer-items.is-empty + .drawer__footer {
+/* AI-MOD: 2026-05-26 19:09:46 - Spacing and visibility fix */
+cart-drawer-items.is-empty ~ .drawer__footer,
+cart-drawer.is-empty .drawer__footer {
+  display: none;
+}
+
+cart-drawer.is-empty .upsil-cross-sell-section,
+cart-drawer-items.is-empty ~ .upsil-cross-sell-section {
+  display: none;
+}
+
+cart-drawer.is-empty #upsil-cart-engine {
   display: none;
 }
 
@@ -411,4 +434,41 @@ cart-drawer-items::-webkit-scrollbar-track-piece {
   .cart-drawer .cart-item__error {
     margin-left: 0;
   }
+}
+
+/* AI-MOD: 2026-05-26 19:38:56 - Centered empty cart layout and button styling */
+.cart-drawer__empty-content {
+  padding: 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.cart__empty-text {
+  font-size: clamp(1.25rem, 2vw + 0.4rem, 1.75rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* AI-MOD: 2026-05-26 19:38:56 - Centered empty cart layout and button styling */
+.cart-drawer__empty-content .button {
+  border-radius: 0;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  width: 100%;
+  max-width: 300px;
+  text-align: center;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.4s ease;
+}
+
+.cart-drawer__empty-content .button:hover {
+  transform: translateY(-2px);
 }
