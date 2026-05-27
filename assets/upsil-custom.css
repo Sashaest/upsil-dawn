@@ -497,134 +497,295 @@ label[for],
 }
 
 /* --------------------------------------------------------------------------
-   9. CART ENGINE — BARRA PROGRESSO
+   9. CART ENGINE — PROGRESS / REGALO GRATIS (gift wrap)
+   AI-MOD: 2026-05-27 v2 — Oro hardcoded #c8a96e (no dipendenza da --upsil-accent),
+   font più grandi, stato attivato con check + banner gold soft
    -------------------------------------------------------------------------- */
-#upsil-cart-engine {
-  padding: 14px 20px 0;
-  border-bottom: 1px solid var(--upsil-ecru);
+#upsil-cart-engine.upsil-gift-wrap {
+  --upsil-gold: #c8a96e;
+  --upsil-gold-soft: #efe2c6;
+  margin: 6px 26px 16px;
+  padding: 18px 18px;
+  background: var(--upsil-bg-warm);
+  border: 1px solid var(--upsil-ecru);
+  transition: background 0.4s ease, border-color 0.4s ease;
 }
-.upsil-progress-wrap { padding-bottom: 14px; }
-.upsil-progress-track {
+.upsil-gift-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.upsil-gift-label {
+  margin: 0;
+  font-size: clamp(0.9375rem, 1vw + 0.3rem, 1rem) !important;
+  font-weight: 500;
+  color: var(--upsil-text);
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+  text-transform: none !important;
+}
+.upsil-gift-label b { color: #c8a96e; font-weight: 700; }
+.upsil-gift-step {
+  font-size: clamp(0.75rem, 0.8vw + 0.2rem, 0.8125rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--upsil-text-light);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.upsil-gift-step b { color: #c8a96e; font-weight: 700; }
+.upsil-gift-track {
   width: 100%;
-  height: 1px;
-  background: var(--upsil-ecru);
-  margin-bottom: 10px;
+  height: 5px;
+  background: #eee4cf;
+  overflow: hidden;
+  border-radius: 0;
 }
-.upsil-progress-fill {
-  height: 1px;
-  background: var(--upsil-text);
+.upsil-gift-fill {
+  display: block;
+  height: 100%;
   width: 0%;
+  background: linear-gradient(90deg, #c8a96e 0%, #d4b97e 100%);
   transition: width 0.55s cubic-bezier(0.4, 0, 0.2, 1);
 }
-/* AI-MOD: 2026-05-26 19:09:46 - Spacing and visibility fix */
-.upsil-progress-text {
-  font-size: clamp(0.75rem, 0.9vw + 0.25rem, 0.875rem);
-  font-weight: 400;
-  color: var(--upsil-text);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin: 0;
-  line-height: 1.5;
+
+/* AI-MOD: 2026-05-27 22:05:19 - Animazione lampeggiante barra regalo */
+.upsil-gift-fill--urgent {
+  background: linear-gradient(90deg, #c8a96e 0%, #dfc07a 30%, #f5e3a8 50%, #dfc07a 70%, #c8a96e 100%);
+  background-size: 300% 100%;
+  animation: upsilGiftUrgency 1.7s ease-in-out infinite;
+}
+
+@keyframes upsilGiftUrgency {
+  0%   { background-position: 100% center; }
+  50%  { background-position: 0% center; }
+  100% { background-position: 100% center; }
+}
+
+/* Stato attivato: card oro soft + checkmark, riga progress nascosta */
+#upsil-cart-engine.upsil-gift-wrap[data-activated="true"] {
+  background: linear-gradient(180deg, #fff8ec 0%, #f4ead2 100%);
+  border-color: #c8a96e;
+}
+#upsil-cart-engine.upsil-gift-wrap[data-activated="true"] .upsil-gift-row,
+#upsil-cart-engine.upsil-gift-wrap[data-activated="true"] .upsil-gift-track { display: none; }
+#upsil-cart-engine.upsil-gift-wrap[data-activated="true"] .upsil-gift-celebrate { display: flex; }
+
+@media (max-width: 559px) {
+  #upsil-cart-engine.upsil-gift-wrap { margin: 4px 20px 12px; padding: 16px 14px; }
 }
 
 /* --------------------------------------------------------------------------
-   10. CART ENGINE — BANNER PROMO 3×2
+   10. CART ENGINE — BANNER PROMO ATTIVATA (celebrate state)
    -------------------------------------------------------------------------- */
-.upsil-promo-banner {
-  display: flex;
+.upsil-gift-celebrate {
+  display: none;
   align-items: center;
   gap: 10px;
-  padding: 8px 0 14px;
-  border-top: 1px solid var(--upsil-ecru);
-  margin-top: 2px;
-}
-.upsil-promo-banner[hidden] { display: none; }
-/* AI-MOD: 2026-05-26 19:15:04 - Spacing, typography and visibility fix for Luxury Minimal design */
-.upsil-promo-banner__icon { font-size: clamp(1rem, 1.1vw + 0.3rem, 1.2rem); color: var(--upsil-accent); flex-shrink: 0; }
-.upsil-promo-banner__text {
-  font-size: clamp(1rem, 1.1vw + 0.3rem, 1.2rem);
-  font-weight: 400;
+  font-size: clamp(0.9375rem, 1vw + 0.3rem, 1.0625rem);
+  font-weight: 600;
   color: var(--upsil-text);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  line-height: 1.6;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  text-transform: none !important;
 }
-.upsil-promo-banner__text strong { font-weight: 700; color: var(--upsil-text); }
+.upsil-gift-celebrate[hidden] { display: none !important; }
+.upsil-gift-celebrate svg { color: #c8a96e !important; flex-shrink: 0; width: 20px; height: 20px; }
+.upsil-gift-celebrate strong { color: #c8a96e !important; font-weight: 700; }
+
+/* Legacy markup compat: nascondi vecchi nodi se rimangono in DOM da cache */
+.upsil-progress-wrap,
+.upsil-promo-banner { display: none !important; }
 
 /* --------------------------------------------------------------------------
-   11. CART ENGINE — CROSS-SELL
+   11. CART ENGINE — CROSS-SELL ("Potrebbe interessarti")
+   AI-MOD: 2026-05-27 21:58:34 - Layout grid 3 colonne senza scrollbar orizzontale
    -------------------------------------------------------------------------- */
 .upsil-cross-sell-section {
-  padding: 18px 20px 4px;
+  padding: 22px 0 18px;
   border-top: 1px solid var(--upsil-ecru);
+  margin-top: 8px;
 }
 .upsil-cross-sell-section[hidden] { display: none; }
-/* AI-MOD: 2026-05-26 19:15:04 - Spacing, typography and visibility fix for Luxury Minimal design */
 .upsil-cross-sell-label {
-  font-size: clamp(0.875rem, 1vw + 0.2rem, 1.0625rem);
+  font-size: clamp(0.75rem, 0.85vw + 0.2rem, 0.875rem);
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.25em;
+  letter-spacing: 0.28em;
   color: var(--upsil-text-light);
-  margin: 0 0 14px;
+  margin: 0 26px 14px;
+  padding: 0;
 }
 .upsil-cross-sell-grid {
-  display: flex;
-  flex-direction: column;
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-  margin-bottom: 14px;
+  overflow: visible;
+  margin: 0;
+  padding: 4px 26px 14px;
 }
 .upsil-cs-card {
-  display: grid;
-  grid-template-columns: 56px 1fr auto;
-  gap: 12px;
-  align-items: center;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100%;
+  border-bottom: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  align-items: stretch !important;
 }
 .upsil-cs-img-wrap {
+  position: relative;
   display: block;
-  width: 56px;
-  height: 70px;
+  width: 100%;
+  aspect-ratio: 4/5;
   overflow: hidden;
   background: var(--upsil-bg-neutral);
 }
 .upsil-cs-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.upsil-cs-info { min-width: 0; }
-/* AI-MOD: 2026-05-26 19:15:04 - Spacing, typography and visibility fix for Luxury Minimal design */
+.upsil-cs-info { padding: 8px 2px 0 !important; min-width: 0; }
 .upsil-cs-title {
-  display: block;
-  font-size: clamp(1.0625rem, 1.1vw + 0.3rem, 1.25rem);
-  font-weight: 500;
-  color: var(--upsil-text);
-  margin: 0 0 4px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  letter-spacing: 0.02em;
-  text-decoration: none;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 1 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  font-size: clamp(0.75rem, 0.85vw + 0.2rem, 0.8125rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0.01em !important;
+  color: var(--upsil-text) !important;
+  margin: 0 0 2px !important;
+  text-decoration: none !important;
+  white-space: normal !important;
+  text-overflow: clip !important;
 }
+.upsil-cs-title:hover { color: #c8a96e; }
 .upsil-cs-price {
-  font-size: clamp(0.9375rem, 1vw + 0.25rem, 1.1rem);
-  font-weight: 300;
-  color: var(--upsil-text-light);
-  margin: 0;
-  letter-spacing: 0.03em;
+  font-size: clamp(0.8125rem, 0.9vw + 0.2rem, 0.9rem) !important;
+  font-weight: 500 !important;
+  color: var(--upsil-text) !important;
+  margin: 0 !important;
+  letter-spacing: 0.02em !important;
 }
 .upsil-cs-btn {
-  font-size: clamp(0.5625rem, 0.7vw + 0.15rem, 0.6875rem);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  padding: 8px 12px;
-  border: 1px solid var(--upsil-text);
-  background: transparent;
-  color: var(--upsil-text);
-  cursor: pointer;
-  border-radius: 0;
-  transition: background 0.18s ease, color 0.18s ease;
-  white-space: nowrap;
+  /* Pulsante "+" piccolo overlay in basso a destra sull immagine */
+  position: absolute !important;
+  bottom: 8px !important;
+  right: 8px !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  border: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.18) !important;
+  letter-spacing: 0 !important;
+  color: var(--upsil-text) !important;
+  cursor: pointer !important;
+  transition: background 0.18s ease, transform 0.18s ease, color 0.18s ease !important;
+  font-size: 0 !important;
+  z-index: 2 !important;
 }
-.upsil-cs-btn:hover  { background: var(--upsil-text); color: var(--upsil-bg); }
-.upsil-cs-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.upsil-cs-btn:hover { background: #c8a96e !important; color: #fff !important; transform: scale(1.08); }
+.upsil-cs-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.upsil-cs-btn svg { width: 16px !important; height: 16px !important; stroke-width: 2 !important; flex-shrink: 0 !important; color: inherit !important; }
+.upsil-cs-btn span { display: none !important; }  /* nascondo testo "Aggiungi" — solo icona */
+
+@media (max-width: 559px) {
+  /* AI-MOD: 2026-05-27 21:58:34 - Grid responsiva mobile senza dimensioni fisse */
+  .upsil-cross-sell-grid { padding: 4px 20px 12px; gap: 8px; }
+  .upsil-cross-sell-label { margin: 0 20px 12px; }
+  .upsil-cs-card { width: 100%; }
+  .upsil-cs-img-wrap { width: 100%; aspect-ratio: 4/5; height: auto; }
+}
+
+/* --------------------------------------------------------------------------
+   11.B CART ITEMS — TIPOGRAFIA & QUANTITÀ
+   AI-MOD: 2026-05-27 v2 — testi ulteriormente ingranditi + bottoni quantità touch-friendly
+   -------------------------------------------------------------------------- */
+.cart-drawer .cart-items { padding: 0 26px; }
+.cart-drawer .cart-items thead th {
+  font-size: clamp(0.8125rem, 0.9vw + 0.2rem, 0.9rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase !important;
+  color: var(--upsil-text-light) !important;
+  padding: 14px 0 12px !important;
+}
+.cart-drawer .cart-item { padding: 22px 0 !important; border-bottom: 1px solid var(--upsil-ecru) !important; }
+.cart-drawer .cart-item__media img { width: 100px !important; height: 130px !important; object-fit: cover !important; }
+.cart-drawer .cart-item__details { padding-left: 16px !important; }
+.cart-drawer .cart-item__name {
+  font-size: clamp(1rem, 1.2vw + 0.35rem, 1.1875rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0.01em !important;
+  color: var(--upsil-text) !important;
+  text-decoration: none !important;
+  margin: 0 0 6px !important;
+  display: block !important;
+}
+.cart-drawer .cart-item .product-option {
+  font-size: clamp(0.875rem, 0.95vw + 0.2rem, 0.95rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  color: var(--upsil-text) !important;
+  letter-spacing: 0.02em !important;
+  margin: 0 !important;
+}
+.cart-drawer .cart-item .product-option dt { font-weight: 400; color: var(--upsil-text-light); display: inline; }
+.cart-drawer .cart-item .product-option dd { display: inline; margin: 0 4px 0 0; color: var(--upsil-text); }
+.cart-drawer .cart-item__totals .price {
+  font-size: clamp(1rem, 1.1vw + 0.25rem, 1.0625rem) !important;
+  font-weight: 500 !important;
+  color: var(--upsil-text) !important;
+  letter-spacing: 0.02em !important;
+}
+.cart-drawer .cart-item__quantity { padding-top: 14px !important; }
+.cart-drawer .cart-item .quantity {
+  width: auto !important;
+  min-width: 0 !important;
+  border: 1px solid var(--upsil-ecru) !important;
+  height: 38px !important;
+}
+.cart-drawer .cart-item .quantity__button {
+  width: 36px !important; height: 36px !important;
+  color: var(--upsil-text) !important;
+}
+.cart-drawer .cart-item .quantity__button:hover { color: #c8a96e !important; }
+.cart-drawer .cart-item .quantity__input {
+  width: 38px !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  color: var(--upsil-text) !important;
+}
+.cart-drawer .cart-remove-button {
+  border: 0 !important;
+  padding: 8px !important;
+  color: var(--upsil-text-light) !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+.cart-drawer .cart-remove-button:hover { color: var(--upsil-text) !important; }
+.cart-drawer .cart-remove-button .svg-wrapper svg { width: 18px !important; height: 18px !important; }
+.drawer__heading {
+  font-size: clamp(1.25rem, 1.4vw + 0.4rem, 1.5rem) !important;
+  font-weight: 300 !important;
+  letter-spacing: 0.01em !important;
+  color: var(--upsil-text) !important;
+  text-transform: none !important;
+}
+
+@media (max-width: 559px) {
+  .cart-drawer .cart-items { padding: 0 20px; }
+  .cart-drawer .cart-item__media img { width: 80px !important; height: 104px !important; }
+  .cart-drawer .cart-item__details { padding-left: 12px !important; }
+}
 
 /* --------------------------------------------------------------------------
    12. PROMO TABLE (upsil-promo-table.liquid)
@@ -3458,33 +3619,114 @@ details#Details-menu-drawer-container[open] > summary::before {
   transform: translateY(-2px);
 }
 
-/* AI-MOD: 2026-05-26 19:28:47 - Filled State: totali luxury */
+/* AI-MOD: 2026-05-27 21:58:34 - Totale e imposte: font aumentati per leggibilità */
+.cart-drawer .totals {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: baseline !important;
+  margin-bottom: 6px !important;
+}
 .cart-drawer .totals__total {
-  font-size: clamp(0.5625rem, 0.7vw + 0.15rem, 0.6875rem);
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--upsil-text);
-  margin: 0;
+  font-size: clamp(1.0625rem, 1.25vw + 0.35rem, 1.375rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase !important;
+  color: var(--upsil-text) !important;
+  margin: 0 !important;
 }
 .cart-drawer .totals__total-value {
-  font-size: clamp(0.875rem, 1vw + 0.3rem, 1.0625rem);
-  font-weight: 300;
-  letter-spacing: 0.06em;
-  color: var(--upsil-text);
-  margin: 0;
+  font-size: clamp(1.375rem, 1.7vw + 0.5rem, 1.75rem) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+  color: var(--upsil-text) !important;
+  margin: 0 !important;
 }
 .cart-drawer .tax-note {
-  font-size: clamp(0.5625rem, 0.7vw + 0.15rem, 0.6875rem);
-  font-weight: 300;
-  letter-spacing: 0.04em;
-  color: var(--upsil-text-light);
-  margin: 1rem 0 1.5rem;
-  text-align: left;
+  font-size: clamp(1rem, 1.1vw + 0.3rem, 1.1875rem) !important;
+  font-weight: 300 !important;
+  letter-spacing: 0.01em !important;
+  color: var(--upsil-text-light) !important;
+  margin: 0.75rem 0 1.25rem !important;
+  text-align: left !important;
+  line-height: 1.6 !important;
+}
+.cart-drawer .tax-note a { color: var(--upsil-text) !important; text-decoration: underline !important; }
+
+/* Checkout button più grande */
+.cart-drawer .cart__checkout-button.button,
+#CartDrawer-Checkout {
+  font-size: clamp(0.9375rem, 1.05vw + 0.25rem, 1rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.28em !important;
+  text-transform: uppercase !important;
+  padding: 22px 24px !important;
 }
 
 /* AI-MOD: 2026-05-26 19:28:47 - Filled State: separatore footer luxury */
 .cart-drawer .drawer__footer {
   border-top-color: var(--upsil-ecru);
+}
+
+/* AI-MOD: 2026-05-27 — Empty cart state luxury-brand */
+.upsil-cart-empty {
+  padding: 56px 32px 40px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.upsil-cart-empty__icon {
+  color: var(--upsil-text-light);
+  margin: 0 0 28px;
+  line-height: 1;
+}
+.upsil-cart-empty__title {
+  font-family: var(--upsil-font) !important;
+  font-size: clamp(1.625rem, 2.2vw + 0.5rem, 2rem) !important;
+  font-weight: 300 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: uppercase !important;
+  color: var(--upsil-text) !important;
+  margin: 0 0 14px !important;
+  line-height: 1.1 !important;
+}
+.upsil-cart-empty__sub {
+  font-family: var(--upsil-font);
+  font-size: clamp(0.9375rem, 1.1vw + 0.25rem, 1rem);
+  font-weight: 300;
+  color: var(--upsil-text-light);
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+  margin: 0 0 32px;
+}
+.upsil-cart-empty__cta {
+  display: inline-block;
+  font-family: var(--upsil-font);
+  font-size: clamp(0.625rem, 0.8vw + 0.2rem, 0.75rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--upsil-bg);
+  background: var(--upsil-text);
+  border: 1px solid var(--upsil-text);
+  padding: 14px 32px;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.upsil-cart-empty__cta:hover {
+  background: var(--upsil-graphite);
+  border-color: var(--upsil-graphite);
+  color: var(--upsil-bg);
+}
+.upsil-cart-empty__login {
+  font-family: var(--upsil-font);
+  font-size: clamp(0.8125rem, 0.9vw + 0.2rem, 0.875rem);
+  font-weight: 300;
+  color: var(--upsil-text-light);
+  margin: 24px 0 0;
+  line-height: 1.6;
+}
+.upsil-cart-empty__login a {
+  color: var(--upsil-text);
+  text-decoration: underline;
 }
 

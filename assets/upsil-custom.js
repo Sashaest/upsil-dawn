@@ -28,17 +28,42 @@
   // Unica porta /cart/add.js: endpoint standard intercettato dalla Web Pixels service worker
   // di Shopify. Non usare percorsi alternativi — il pixel sandbox legge body e response
   // per popolare product_added_to_cart con product_id, variant_id e price automaticamente.
+  //
+  // AI-MOD: 2026-05-27 — fix auto-update drawer. Aggiunge `sections` al payload così
+  // Shopify ritorna l'HTML re-renderizzato del cart-drawer e lo passiamo al renderContents()
+  // di Dawn — il drawer mostra subito i nuovi item senza richiedere reload.
   function upsilAddToCart(variantId, onSuccess, onError) {
+    var drawer = document.querySelector('cart-drawer');
+    var sectionIds = ['cart-drawer', 'cart-icon-bubble', 'cart-live-region-text'];
+    if (drawer && typeof drawer.getSectionsToRender === 'function') {
+      sectionIds = drawer.getSectionsToRender().map(function (s) { return s.id; });
+    }
+
     fetch('/cart/add.js', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-      body: JSON.stringify({ id: parseInt(variantId, 10), quantity: 1 })
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/javascript',
+        'X-Requested-With': 'XMLHttpRequest'
+      },
+      body: JSON.stringify({
+        id: parseInt(variantId, 10),
+        quantity: 1,
+        sections: sectionIds,
+        sections_url: window.location.pathname
+      })
     })
       .then(function (r) {
         if (!r.ok) throw new Error('add_failed');
         return r.json();
       })
       .then(function (data) {
+        // Re-render del drawer con la pipeline nativa di Dawn (replace innerHTML
+        // delle sezioni dichiarate in getSectionsToRender). Senza questo il drawer
+        // resta allo stato server-side della prima fetch e l'utente non vede l'item.
+        if (drawer && data.sections && typeof drawer.renderContents === 'function') {
+          try { drawer.renderContents(data); } catch (e) { /* fallback silenzioso */ }
+        }
         // Dispatch cart:update — stesso custom event di Dawn — per compatibilità
         // con listener nativi e pixel custom futuri configurati via Admin.
         document.dispatchEvent(new CustomEvent('cart:update', { bubbles: true }));
@@ -46,6 +71,10 @@
       })
       .catch(onError);
   }
+
+  // Esposto globalmente così le sezioni custom (es. upsil-home-legacy QuickShop)
+  // possono riusarlo senza duplicare la logica sections-aware.
+  window.upsilAddToCart = upsilAddToCart;
 
   // ── QUICKSHOP TRAY ─────────────────────────────────────────────────────────
 
@@ -109,7 +138,8 @@
 
     upsilAddToCart(variantId, function () {
       btn.textContent = '✓';
-      upsilSyncCart();
+      // upsilSyncCart() qui sarebbe ridondante: renderContents() ricarica la cart-icon-bubble
+      // e i listener nativi (cart:update + live-region observer) si occupano del resto.
       var card = btn.closest('.upsil-cs-card');
       setTimeout(function () {
         if (card) card.remove(); else { btn.textContent = orig; btn.disabled = false; }
@@ -148,26 +178,41 @@
         document.querySelectorAll('[data-cart-count]').forEach(function (el) { el.textContent = count; });
         upsilUpdateProgressBar(count);
         upsilUpdatePromoBanner(count);
+        // AI-MOD: 2026-05-27 16:36:20 - Fix aggiornamento dinamico drawer e raccomandazioni
+        window.upsilCrossCartIds = (cart.items || []).map(function (i) { return i.product_id; });
+        upsilRenderCrossSell();
       })
       .catch(function () { /* fail silenzioso — la UI rimane nello stato precedente */ })
       .then(function () { upsilCartIsUpdating = false; }); // "finally" ES5-compatibile
   }
 
-  // Lookup per indice (0-3) elimina la catena if/else
+  // Lookup per indice (0-3): [percentuale, label, step]
+  // AI-MOD: 2026-05-27 — nuovo design progress bar con step indicator (X / 3)
   var PROGRESS_STATES = [
-    [0,   'Aggiungi 3 prodotti per attivare la promo 3×2'],
-    [33,  'Ancora 2 prodotti per il regalo gratis'],
-    [66,  'Ancora 1 prodotto — ci sei quasi!'],
-    [100, '✦ Promo 3×2 attivata — il meno caro è gratis']
+    [0,   'Aggiungi 3 prodotti per il regalo gratis',     '0'],
+    [33,  'Ancora 2 prodotti per il regalo gratis',       '1'],
+    [66,  'Ancora 1 prodotto — ci sei quasi!',            '2'],
+    [100, 'Promo 3×2 attivata — il meno caro è gratis',   '3']
   ];
 
   function upsilUpdateProgressBar(count) {
-    var bar = document.getElementById('upsil-cart-progress-bar');
-    var txt = document.getElementById('upsil-cart-progress-text');
+    var bar  = document.getElementById('upsil-cart-progress-bar');
+    var txt  = document.getElementById('upsil-cart-progress-text');
+    var step = document.getElementById('upsil-cart-progress-step');
+    var wrap = document.getElementById('upsil-cart-engine');
     if (!bar || !txt) return;
-    var state = PROGRESS_STATES[Math.min(count, 3)];
+    var idx = Math.min(count, 3);
+    var state = PROGRESS_STATES[idx];
     bar.style.width = state[0] + '%';
     txt.textContent = state[1];
+    if (step) step.innerHTML = '<b>' + state[2] + '</b> / 3';
+    if (wrap) wrap.setAttribute('data-activated', count >= 3 ? 'true' : 'false');
+    // AI-MOD: 2026-05-27 22:05:19 - Aggiornamento dinamico frazioni barra regalo
+    if (idx > 0 && idx < 3) {
+      bar.classList.add('upsil-gift-fill--urgent');
+    } else {
+      bar.classList.remove('upsil-gift-fill--urgent');
+    }
   }
 
   function upsilUpdatePromoBanner(count) {
@@ -194,18 +239,24 @@
     }
     if (section) section.removeAttribute('hidden');
 
+    // AI-MOD: 2026-05-27 15:52:04 - Mostra 3 prodotti; link reindirizza a /collections
     grid.innerHTML = upsilPickRandom(candidates, 3).map(function (p) {
       var imgHtml = p.image
         ? '<img src="' + upsilEsc(p.image) + '" alt="" loading="lazy">'
         : '';
       return (
         '<div class="upsil-cs-card">' +
-          '<a href="' + upsilEsc(p.url) + '" class="upsil-cs-img-wrap" tabindex="-1">' + imgHtml + '</a>' +
+          '<a href="/collections" class="upsil-cs-img-wrap" tabindex="-1">' + imgHtml + '</a>' +
           '<div class="upsil-cs-info">' +
-            '<a href="' + upsilEsc(p.url) + '" class="upsil-cs-title">' + upsilEsc(p.title) + '</a>' +
+            '<a href="/collections" class="upsil-cs-title">' + upsilEsc(p.title) + '</a>' +
             '<p class="upsil-cs-price">' + upsilEsc(p.price) + '</p>' +
           '</div>' +
-          '<button class="upsil-cs-btn" data-vid="' + upsilEsc(p.id) + '">+ Aggiungi</button>' +
+          '<button class="upsil-cs-btn" data-vid="' + upsilEsc(p.id) + '" aria-label="Aggiungi al carrello">' +
+            '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>' +
+            '</svg>' +
+            '<span>Aggiungi</span>' +
+          '</button>' +
         '</div>'
       );
     }).join('');
@@ -230,18 +281,12 @@
       }
     }).observe(drawer, { attributes: true, attributeFilter: ['class'] });
 
-    // Dawn aggiorna il live region al termine di ogni ricalcolo AJAX del carrello
-    var liveRegion = document.getElementById('CartDrawer-LiveRegionText');
-    if (liveRegion) {
-      new MutationObserver(function () {
+    // AI-MOD: 2026-05-27 16:36:20 - Fix aggiornamento dinamico drawer e raccomandazioni
+    if (typeof subscribe !== 'undefined' && typeof PUB_SUB_EVENTS !== 'undefined') {
+      subscribe(PUB_SUB_EVENTS.cartUpdate, function () {
         if (!upsilCartIsUpdating) upsilSyncCart();
-      }).observe(liveRegion, { attributes: true, attributeFilter: ['aria-hidden'] });
+      });
     }
-  });
-
-  // Fallback per evento custom di Dawn
-  document.addEventListener('cart:update', function () {
-    if (!upsilCartIsUpdating) upsilSyncCart();
   });
 
   // ── TESTIMONIALS NAV ──────────────────────────────────────────────────────

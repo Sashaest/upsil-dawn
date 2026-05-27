@@ -71,6 +71,8 @@ class CartDrawer extends HTMLElement {
   }
 
   renderContents(parsedState) {
+    // AI-MOD: 2026-05-27 22:11:00 - Fix visualizzazione carrello vuoto: rimuove is-empty da cart-drawer
+    this.classList.remove('is-empty');
     this.querySelector('.drawer__inner').classList.contains('is-empty') &&
       this.querySelector('.drawer__inner').classList.remove('is-empty');
     this.productId = parsedState.id;
