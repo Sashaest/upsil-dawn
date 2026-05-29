@@ -1451,5 +1451,81 @@
         "default": "scheme-1"
       }
     ]
+  },
+{
+    "name": "Upsil - Testi Carrello",
+    "settings": [
+      {
+        "type": "header",
+        "content": "--- BARRA REGALO 3x2 ---"
+      },
+      {
+        "type": "text",
+        "id": "upsil_msg_0",
+        "label": "Testo: Carrello vuoto (0/3)",
+        "default": "Aggiungi 3 prodotti, il meno caro è <b>GRATIS</b>"
+      },
+      {
+        "type": "text",
+        "id": "upsil_msg_1",
+        "label": "Testo: Inizio (1/3)",
+        "default": "Aggiungi 2 prodotti per il tuo regalo!"
+      },
+      {
+        "type": "text",
+        "id": "upsil_msg_2",
+        "label": "Testo: Urgente (2/3)",
+        "default": "⚠️ Manca 1 solo capo per averlo <b>GRATIS!</b>"
+      },
+      {
+        "type": "text",
+        "id": "upsil_msg_3",
+        "label": "Testo: Promo sbloccata (3/3)",
+        "default": "PROMO 3x2 ATTIVA! Il capo meno caro è <strong>GRATIS</strong>"
+      },
+      {
+        "type": "header",
+        "content": "--- CARRELLO VUOTO ---"
+      },
+      {
+        "type": "text",
+        "id": "upsil_empty_title",
+        "label": "Titolo principale",
+        "default": "CARRELLO VUOTO"
+      },
+      {
+        "type": "text",
+        "id": "upsil_empty_sub",
+        "label": "Sottotitolo descrittivo",
+        "default": "Aggiungi 3 capi e il meno caro è in regalo."
+      },
+      {
+        "type": "text",
+        "id": "upsil_empty_btn_text",
+        "label": "Testo Bottone",
+        "default": "SCOPRI LA COLLEZIONE"
+      },
+      {
+        "type": "url",
+        "id": "upsil_empty_btn_link",
+        "label": "Link del Bottone (es. Tutte le collezioni)"
+      },
+      {
+        "type": "richtext",
+        "id": "upsil_empty_login",
+        "label": "Testo Login",
+        "default": "<p>Accedi per un check-out più veloce.</p>"
+      },
+      {
+        "type": "header",
+        "content": "--- CROSS-SELL (RACCOMANDATI) ---"
+      },
+      {
+        "type": "text",
+        "id": "upsil_crosssell_title",
+        "label": "Titolo Sezione",
+        "default": "POTREBBE INTERESSARTI"
+      }
+    ]
   }
-]
+]  

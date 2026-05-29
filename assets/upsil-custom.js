@@ -186,31 +186,60 @@
       .then(function () { upsilCartIsUpdating = false; }); // "finally" ES5-compatibile
   }
 
-  // Lookup per indice (0-3): [percentuale, label, step]
-  // AI-MOD: 2026-05-27 — nuovo design progress bar con step indicator (X / 3)
+// Lookup per indice (0-3): [percentuale, label, step]
   var PROGRESS_STATES = [
-    [0,   'Aggiungi 3 prodotti per il regalo gratis',     '0'],
-    [33,  'Ancora 2 prodotti per il regalo gratis',       '1'],
-    [66,  'Ancora 1 prodotto — ci sei quasi!',            '2'],
-    [100, 'Promo 3×2 attivata — il meno caro è gratis',   '3']
+    [0,   'Aggiungi 3 prodotti, il meno caro è <b>GRATIS</b>', '0'],
+    [33,  'Aggiungi 2 prodotti per il tuo regalo!',            '1'],
+    [66,  '⚠️ Manca 1 solo capo per averlo <b>GRATIS!</b>',       '2'],
+    [100, 'Promo attivata!',                                   '3']
   ];
 
-  function upsilUpdateProgressBar(count) {
+function upsilUpdateProgressBar(count) {
     var bar  = document.getElementById('upsil-cart-progress-bar');
     var txt  = document.getElementById('upsil-cart-progress-text');
     var step = document.getElementById('upsil-cart-progress-step');
     var wrap = document.getElementById('upsil-cart-engine');
-    if (!bar || !txt) return;
+    
+    if (!bar || !txt || !wrap) return;
+    
+    // Leggiamo i testi dinamici scelti nel Theme Editor tramite i data-attributes!
+    var PROGRESS_STATES = [
+      [0,   wrap.getAttribute('data-msg-0'), '0'],
+      [33,  wrap.getAttribute('data-msg-1'), '1'],
+      [66,  wrap.getAttribute('data-msg-2'), '2'],
+      [100, wrap.getAttribute('data-msg-3'), '3']
+    ];
+
     var idx = Math.min(count, 3);
     var state = PROGRESS_STATES[idx];
-    bar.style.width = state[0] + '%';
-    txt.textContent = state[1];
+    
+    // Aggiorna larghezza
+    bar.style.setProperty('width', state[0] + '%', 'important');
+    
+    // Aggiorna testi a schermo (Senza toccare l'HTML, decodificando eventuali bold creati dal merchant)
+    var divTemp = document.createElement('div');
+    divTemp.innerHTML = state[1];
+    txt.innerHTML = divTemp.textContent || divTemp.innerText || state[1];
+    
+    // Ripristiniamo l'eventuale HTML se il testo contiene i tag <b> o <strong>
+    if (state[1].includes('&lt;')) {
+        txt.innerHTML = state[1].replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+    } else {
+        txt.innerHTML = state[1];
+    }
+
     if (step) step.innerHTML = '<b>' + state[2] + '</b> / 3';
-    if (wrap) wrap.setAttribute('data-activated', count >= 3 ? 'true' : 'false');
-    // AI-MOD: 2026-05-27 22:05:19 - Aggiornamento dinamico frazioni barra regalo
-    if (idx > 0 && idx < 3) {
+    
+    // Gestione stati nel wrapper
+    if (wrap) {
+      wrap.setAttribute('data-activated', count >= 3 ? 'true' : 'false');
+    }
+    
+    if (idx === 2) {
+      bar.classList.add('is-urgent');
       bar.classList.add('upsil-gift-fill--urgent');
     } else {
+      bar.classList.remove('is-urgent');
       bar.classList.remove('upsil-gift-fill--urgent');
     }
   }
@@ -240,7 +269,7 @@
     if (section) section.removeAttribute('hidden');
 
     // AI-MOD: 2026-05-27 15:52:04 - Mostra 3 prodotti; link reindirizza a /collections
-    grid.innerHTML = upsilPickRandom(candidates, 3).map(function (p) {
+    grid.innerHTML = upsilPickRandom(candidates, 7).map(function (p) {
       var imgHtml = p.image
         ? '<img src="' + upsilEsc(p.image) + '" alt="" loading="lazy">'
         : '';
@@ -251,18 +280,12 @@
             '<a href="/collections" class="upsil-cs-title">' + upsilEsc(p.title) + '</a>' +
             '<p class="upsil-cs-price">' + upsilEsc(p.price) + '</p>' +
           '</div>' +
-          '<button class="upsil-cs-btn" data-vid="' + upsilEsc(p.id) + '" aria-label="Aggiungi al carrello">' +
-            '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-              '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>' +
-            '</svg>' +
-            '<span>Aggiungi</span>' +
-          '</button>' +
         '</div>'
       );
     }).join('');
   }
 
-  // ── INIT & OBSERVERS ───────────────────────────────────────────────────────
+// ── INIT & OBSERVERS ───────────────────────────────────────────────────────
 
   document.addEventListener('DOMContentLoaded', function () {
     upsilRenderCrossSell();
@@ -270,7 +293,7 @@
     var drawer = document.querySelector('cart-drawer');
     if (!drawer) return;
 
-    // Dawn aggiunge classe 'active' all'apertura del drawer
+    // Observer 1: Sincronizza all'apertura
     new MutationObserver(function (mutations) {
       for (var i = 0; i < mutations.length; i++) {
         if (mutations[i].attributeName === 'class' && drawer.classList.contains('active')) {
@@ -281,14 +304,26 @@
       }
     }).observe(drawer, { attributes: true, attributeFilter: ['class'] });
 
-    // AI-MOD: 2026-05-27 16:36:20 - Fix aggiornamento dinamico drawer e raccomandazioni
-    if (typeof subscribe !== 'undefined' && typeof PUB_SUB_EVENTS !== 'undefined') {
-      subscribe(PUB_SUB_EVENTS.cartUpdate, function () {
-        if (!upsilCartIsUpdating) upsilSyncCart();
-      });
+    // Observer 2: Sincronizza quando cambiano le quantità (Fix barra regalo)
+    var liveRegion = document.getElementById('CartDrawer-LineItemStatus');
+    if (liveRegion) {
+      new MutationObserver(function () {
+        if (!upsilCartIsUpdating) setTimeout(upsilSyncCart, 100);
+      }).observe(liveRegion, { attributes: true, attributeFilter: ['aria-hidden'] });
     }
-  });
 
+    // Observer 3: Ricostruisce il "Potrebbe Interessarti" dopo i ricaricamenti di Dawn
+    new MutationObserver(function (mutations) {
+      for (var i = 0; i < mutations.length; i++) {
+        if (mutations[i].addedNodes.length > 0) {
+          var grid = document.getElementById('upsil-cross-sell-grid');
+          if (grid && grid.innerHTML.trim() === '') {
+             upsilRenderCrossSell();
+          }
+        }
+      }
+    }).observe(drawer, { childList: true, subtree: true });
+  });
   // ── TESTIMONIALS NAV ──────────────────────────────────────────────────────
 
   document.addEventListener('click', function (e) {

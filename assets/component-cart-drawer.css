@@ -44,13 +44,6 @@
   justify-content: center;
 }
 
-cart-drawer.is-empty .drawer__inner {
-  display: grid;
-  grid-template-rows: 1fr;
-  align-items: center;
-  padding: 0;
-}
-
 cart-drawer.is-empty .drawer__header {
   display: none;
 }
@@ -133,8 +126,8 @@ cart-drawer.is-empty .drawer__footer {
   display: none;
 }
 
-cart-drawer.is-empty .upsil-cross-sell-section,
-cart-drawer-items.is-empty ~ .upsil-cross-sell-section {
+/* AI-MOD: 2026-05-28 01:39:45 - Implementazione raccomandazioni e restyling carrello vuoto */
+cart-drawer:not(.is-empty) cart-drawer-items.is-empty ~ .upsil-cross-sell-section {
   display: none;
 }
 
@@ -434,17 +427,6 @@ cart-drawer-items::-webkit-scrollbar-track-piece {
   .cart-drawer .cart-item__error {
     margin-left: 0;
   }
-}
-
-/* AI-MOD: 2026-05-26 19:38:56 - Centered empty cart layout and button styling */
-.cart-drawer__empty-content {
-  padding: 3rem 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  align-items: center;
-  text-align: center;
-  width: 100%;
 }
 
 .cart__empty-text {

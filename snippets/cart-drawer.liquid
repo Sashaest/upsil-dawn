@@ -29,26 +29,23 @@
     >
       {%- if cart == empty -%}
         {% comment %} AI-MOD: 2026-05-27 — Carrello vuoto: copy luxury-brand, layout editoriale asimmetrico, CTA collezione {% endcomment %}
-        <div class="drawer__inner-empty">
-          <div class="upsil-cart-empty{% if settings.cart_drawer_collection != blank %} upsil-cart-empty--has-collection{% endif %}">
-            <div class="upsil-cart-empty__icon" aria-hidden="true">
-              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <div class="drawer__inner-empty">
+            <div class="upsil-cart-empty">
+              <svg class="upsil-cart-empty__icon" ...></svg>
+              
+              <h2 class="upsil-cart-empty__title">{{ settings.upsil_empty_title }}</h2>
+              
+              <p class="upsil-cart-empty__sub">{{ settings.upsil_empty_sub }}</p>
+              
+              <a href="{{ settings.upsil_empty_btn_link | default: routes.all_products_collection_url }}" class="upsil-cart-empty__cta">
+                {{ settings.upsil_empty_btn_text }}
+              </a>
+              
+              <div class="upsil-cart-empty__login">
+                {{ settings.upsil_empty_login }}
+              </div>
             </div>
-            <h2 class="upsil-cart-empty__title">Carrello vuoto</h2>
-            <p class="upsil-cart-empty__sub">Aggiungi 3 capi e il meno caro è in regalo.</p>
-            <a href="/collections/nuovi-arrivi" class="upsil-cart-empty__cta">Scopri la collezione</a>
-            {%- if shop.customer_accounts_enabled and customer == null -%}
-              <p class="upsil-cart-empty__login">
-                {{ 'sections.cart.login.paragraph_html' | t: link: routes.account_login_url }}
-              </p>
-            {%- endif -%}
           </div>
-          {%- if settings.cart_drawer_collection != blank -%}
-            <div class="cart-drawer__collection">
-              {% render 'card-collection', card_collection: settings.cart_drawer_collection, columns: 1 %}
-            </div>
-          {%- endif -%}
-        </div>
       {%- endif -%}
       <div class="drawer__header">
         <h2 class="drawer__heading">{{ 'sections.cart.title' | t }}</h2>
@@ -64,45 +61,57 @@
         </button>
       </div>
 
-      {%- liquid
+{%- liquid
         assign upsil_count = cart.item_count
+        assign u_msg_0 = settings.upsil_msg_0
+        assign u_msg_1 = settings.upsil_msg_1
+        assign u_msg_2 = settings.upsil_msg_2
+        assign u_msg_3 = settings.upsil_msg_3
+
         if upsil_count >= 3
           assign upsil_pct = 100
           assign upsil_step = 3
-          assign upsil_label = 'Promo 3×2 attivata — il meno caro è gratis'
+          assign upsil_label = u_msg_3
           assign upsil_activated = 'true'
         elsif upsil_count == 2
           assign upsil_pct = 66
           assign upsil_step = 2
-          assign upsil_label = 'Ancora 1 prodotto — ci sei quasi!'
+          assign upsil_label = u_msg_2
           assign upsil_activated = 'false'
         elsif upsil_count == 1
           assign upsil_pct = 33
           assign upsil_step = 1
-          assign upsil_label = 'Ancora 2 prodotti per il regalo gratis'
+          assign upsil_label = u_msg_1
           assign upsil_activated = 'false'
         else
           assign upsil_pct = 0
           assign upsil_step = 0
-          assign upsil_label = 'Aggiungi 3 prodotti per il regalo gratis'
+          assign upsil_label = u_msg_0
           assign upsil_activated = 'false'
         endif
       -%}
-      <div id="upsil-cart-engine" class="upsil-gift-wrap" data-activated="{{ upsil_activated }}">
+      
+      <div id="upsil-cart-engine" class="upsil-gift-wrap" 
+           data-activated="{{ upsil_activated }}"
+           data-msg-0="{{ u_msg_0 | escape }}"
+           data-msg-1="{{ u_msg_1 | escape }}"
+           data-msg-2="{{ u_msg_2 | escape }}"
+           data-msg-3="{{ u_msg_3 | escape }}">
+           
         <div class="upsil-gift-row">
           <p id="upsil-cart-progress-text" class="upsil-gift-label">{{ upsil_label }}</p>
           <span id="upsil-cart-progress-step" class="upsil-gift-step"><b>{{ upsil_step }}</b> / 3</span>
         </div>
-        {% comment %} AI-MOD: 2026-05-27 22:05:19 - Implementazione urgenza e frazioni barra regalo {% endcomment %}
         <div class="upsil-gift-track">
-          <div id="upsil-cart-progress-bar" class="upsil-gift-fill{% if upsil_step > 0 and upsil_step < 3 %} upsil-gift-fill--urgent{% endif %}" style="width: {{ upsil_pct }}%"></div>
+          <div id="upsil-cart-progress-bar" class="upsil-gift-fill {% if upsil_count == 2 %}is-urgent{% endif %}" style="width: {{ upsil_pct }}%;"></div>
         </div>
-        <div id="upsil-cart-promo-banner" class="upsil-gift-celebrate"{% unless upsil_activated == 'true' %} hidden{% endunless %}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-          <span>Promo 3×2 attivata — il meno caro è <strong>GRATIS</strong></span>
+        
+        <div id="upsil-cart-promo-banner" class="upsil-gift-celebrate" {% unless upsil_activated == 'true' %}hidden{% endunless %}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <span>{{ u_msg_3 }}</span>
         </div>
       </div>
-
+    <div class="upsil-drawer-scroll-area">
       <cart-drawer-items
         {% if cart == empty %}
           class=" is-empty"
@@ -505,10 +514,10 @@
       </cart-drawer-items>
 
       <div class="upsil-cross-sell-section" id="upsil-cross-sell-section">
-        <p class="upsil-cross-sell-label">Potrebbe interessarti</p>
+        <h3 class="upsil-cross-sell-label">{{ settings.upsil_crosssell_title }}</h3>
         <div id="upsil-cross-sell-grid" class="upsil-cross-sell-grid"></div>
       </div>
-
+    </div>
       {% comment %} AI-MOD: 2026-05-26 19:15:04 - Spacing, typography and visibility fix for Luxury Minimal design {% endcomment %}
       {%- if cart != empty -%}
       <div class="drawer__footer">
