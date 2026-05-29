@@ -3579,3 +3579,67 @@ details#Details-menu-drawer-container[open] > summary::before {
   font-weight: 500 !important;
 }
 
+/* ==========================================================================
+   HEADER CARRELLO VUOTO (Logo a sx + Chiudi a dx)
+   ========================================================================== */
+
+/* 1. Rimuoviamo il padding nativo di Dawn per far toccare la barra ai bordi */
+.drawer__inner-empty {
+  padding: 0 !important;
+}
+
+/* 2. Layout della barra pulito (senza lo sfondo beige) */
+.upsil-cart-drawer-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 16px 26px !important;
+  background: transparent !important;
+  border-bottom: 1px solid rgba(10,10,10,0.08) !important;
+  width: 100% !important;
+}
+
+/* 3. Logo in alto a sinistra */
+.upsil-cart-drawer-logo {
+  display: flex !important;
+  align-items: center !important;
+  width: 75px !important;
+  color: var(--upsil-text) !important;
+}
+
+/* 4. Tasto X indipendente e proporzionato */
+.upsil-cart-drawer-close {
+  background: transparent !important;
+  border: none !important;
+  color: var(--upsil-graphite) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  margin: 0 -8px 0 0 !important;
+  cursor: pointer !important;
+  transition: transform 0.3s ease, color 0.3s ease !important;
+}
+
+.upsil-cart-drawer-close:hover {
+  color: var(--upsil-text) !important;
+  transform: scale(1.1) !important;
+}
+
+/* 5. Ridiamo respiro al contenuto centrale del carrello vuoto */
+.upsil-cart-empty {
+  padding: 40px 32px !important; 
+}
+
+.upsil-cart-empty__icon {
+  display: block !important;
+  color: var(--upsil-text-light) !important;
+  margin: 0 auto 24px !important;
+  text-align: center !important;
+}
+.upsil-cart-empty__icon svg {
+  display: inline-block !important;
+  margin: 0 auto !important;
+}
